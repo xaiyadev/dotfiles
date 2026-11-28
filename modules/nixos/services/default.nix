@@ -8,6 +8,8 @@
     ./webdav.nix
     ./paperless.nix
     ./pds.nix
+    ./firefly.nix
+    ./firefly-fints.nix
 
     ./gameCloud
   ];
