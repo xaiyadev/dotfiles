@@ -12,7 +12,6 @@ let
   cfg-firefly = config.sylveon.services.firefly;
 
   secret = config.age.secrets.firefly-fints-sparkasse;
-  secret-savings = config.age.secrets.firefly-fints-sparkasse-savings;
 
   port = 8051;
   containerUnit = "${config.virtualisation.oci-containers.backend}-firefly-fints";
@@ -30,18 +29,12 @@ in
       age.secrets.firefly-fints-sparkasse.rekeyFile =
         "${inputs.self}/secrets/firefly-fints-sparkasse.json.age";
 
-      age.secrets.firefly-fints-sparkasse-savings.rekeyFile =
-        "${inputs.self}/secrets/firefly-fints-sparkasse-savings.json.age";
-
       # let containers reach firefly through the host's nginx
       #  TODO: should this be moved?
       networking.firewall.interfaces."podman+".allowedTCPPorts = [ 443 ];
 
       # if nothing but the secret is changed, still restart it
-      systemd.services.${containerUnit}.restartTriggers = [
-        secret.file
-        secret-savings.file
-      ];
+      systemd.services.${containerUnit}.restartTriggers = [ secret.file ];
 
       virtualisation.oci-containers.containers.firefly-fints = {
         image = "docker.io/benkl/firefly-iii-fints-importer:latest";
@@ -50,10 +43,9 @@ in
         # point firefly to the tailscale network (ip is the tailscale apricot ip)
         extraOptions = [ "--add-host=${config.services.firefly-iii.virtualHost}:100.111.243.3" ];
 
-        volumes = [
-          "${secret.path}:/app/configurations/sparkasse.json:ro"
-          "${secret-savings.path}:/app/configurations/sparkasse-savings.json:ro"
-        ];
+        # only the main account: transfers to the savings account are booked from this side
+        # (the headless mode only reads /data/configurations)
+        volumes = [ "${secret.path}:/data/configurations/sparkasse.json:ro" ];
       };
     })
 
@@ -70,11 +62,9 @@ in
         serviceConfig.Type = "oneshot";
 
         script = ''
-          ${pkgs.curl}/bin/curl --fail --silent --show-error \
-            'http://127.0.0.1:${toString port}/?automate=true&config=sparkasse.json'
-
-          ${pkgs.curl}/bin/curl --fail --silent --show-error \
-            'http://127.0.0.1:${toString port}/?automate=true&config=sparkasse-savings.json'
+          ${pkgs.curl}/bin/curl -fsS --max-time 300 \
+            'http://127.0.0.1:${toString port}/?automate=true&config=sparkasse.json' \
+            | grep -q 'Import finished'
         '';
       };
     
