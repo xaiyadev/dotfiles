@@ -1,9 +1,5 @@
 # small helpers to keep the pages short
-lib:
-let
-  link = url: inner: ''<a href="${url}" target="_blank" rel="noreferrer">${inner}</a>'';
-in
-{
+lib: {
   # custom-api widget
   api = attrs: { type = "custom-api"; } // attrs;
 
@@ -13,7 +9,7 @@ in
   # monitor site
   site = title: url: icon: { inherit title url icon; };
 
-  # row of big numbers, `value` is a go template expression, `url` (optional) makes the number clickable
+  # row of big clickable numbers, `value` is a go template expression
   # shows the http status instead of zeros when the request fails (e.g. wrong api key)
   statRow =
     stats:
@@ -22,10 +18,7 @@ in
       {{ if ne .Response.StatusCode 200 }}<p class="color-negative">{{ .Response.Status }}</p>{{ else }}<div class="flex justify-between text-center">''
     + lib.concatMapStrings (
       s:
-      let
-        inner = ''<div class="color-highlight size-h3">{{ ${s.value} }}</div><div class="size-h6">${s.label}</div>'';
-      in
-      if s ? url then ''<div class="stat-link">${link s.url inner}</div>'' else "<div>${inner}</div>"
+      ''<div class="stat-link"><a href="${s.url}" target="_blank" rel="noreferrer"><div class="color-highlight size-h3">{{ ${s.value} }}</div><div class="size-h6">${s.label}</div></a></div>''
     ) stats
     + "</div>{{ end }}";
 

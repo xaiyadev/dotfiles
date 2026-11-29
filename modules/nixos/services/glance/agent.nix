@@ -12,7 +12,7 @@ let
     types
     ;
 
-  cfg = config.sylveon.services.glance-agent;
+  cfg = config.sylveon.services.glance.agent;
 
   configFile = pkgs.writeText "agent.yml" (
     builtins.toJSON {
@@ -24,7 +24,7 @@ let
   );
 in
 {
-  options.sylveon.services.glance-agent = {
+  options.sylveon.services.glance.agent = {
     enable = mkEnableOption "Glance agent (system stats for the dashboard)";
 
     address = mkOption {

@@ -33,7 +33,7 @@ in
       pds.enable = true;
 
       # system stats for the glance dashboard
-      glance-agent = {
+      glance.agent = {
         enable = true;
         address = "100.123.111.113";
       };

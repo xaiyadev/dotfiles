@@ -37,7 +37,7 @@ in
             (w.site "Immich" immich "si:immich")
             (w.site "Firefly III" "https://firefly.xaiya.dev" "si:fireflyiii")
             (w.site "Paperless" paperless "si:paperlessngx")
-            (w.site "KitchenOwl" "https://kitchen.xaiya.dev" "di:kitchenowl")
+            (w.site "KitchenOwl" "https://kitchen.xaiya.dev" "mdi:silverware-fork-knife")
             (w.site "Files" "https://files.xaiya.dev" "mdi:folder-network" // { alt-status-codes = [ 401 ]; })
           ];
         }
@@ -57,6 +57,7 @@ in
 
           template = w.tpl "tailscale-devices";
         })
+
         (w.api {
           title = "Immich";
           title-url = immich;
