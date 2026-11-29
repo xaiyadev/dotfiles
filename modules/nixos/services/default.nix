@@ -10,6 +10,7 @@
     ./pds.nix
     ./firefly.nix
     ./firefly-fints.nix
+    ./glance
 
     ./gameCloud
   ];

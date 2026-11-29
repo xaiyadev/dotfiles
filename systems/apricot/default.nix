@@ -20,6 +20,7 @@
       kitchenowl.enable = true;
       webdav.enable = true;
       paperless.enable = true;
+      glance.enable = true;
 
       firefly.enable = true;
       

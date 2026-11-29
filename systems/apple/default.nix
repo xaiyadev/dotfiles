@@ -31,6 +31,12 @@ in
 
       # services
       pds.enable = true;
+
+      # system stats for the glance dashboard
+      glance.agent = {
+        enable = true;
+        address = "100.123.111.113";
+      };
     };
   };
 
@@ -40,7 +46,7 @@ in
   # only ipv4 is used  TODO: set as option?
   # -> disabled in the kernel, so networkmanager can't turn it back on
   boot.kernelParams = [ "ipv6.disable=1" ];
-  networking.enableIPv6 = false; 
+  networking.enableIPv6 = false;
 
   nixpkgs.hostPlatform = "x86_64-linux";
   system.stateVersion = "25.05";
