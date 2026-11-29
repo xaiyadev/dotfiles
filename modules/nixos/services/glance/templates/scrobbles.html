@@ -1,0 +1,11 @@
+<ul class="list list-gap-10 collapsible-container" data-collapse-after="5">
+  {{ range .JSON.Array "records" }}
+  <li>
+    <p class="color-highlight text-truncate">{{ .String "value.trackName" }}</p>
+    <ul class="list-horizontal-text">
+      <li>{{ range $i, $a := .Array "value.artists" }}{{ if $i }}, {{ end }}{{ $a.String "artistName" }}{{ end }}</li>
+      <li {{ .String "value.playedTime" | parseRelativeTime "rfc3339" }}></li>
+    </ul>
+  </li>
+  {{ end }}
+</ul>
