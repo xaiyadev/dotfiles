@@ -32,6 +32,16 @@ in
       # services
       pds.enable = true;
 
+      # read-only links for sharing outside the tailnet
+      share = {
+        enable = true;
+
+        links."dav/public" = {
+          host = "dav.xaiya.dev";
+          path = "/xaiya/public"; # this path returns my ics file
+        };
+      };
+
       # system stats for the glance dashboard
       glance.agent = {
         enable = true;

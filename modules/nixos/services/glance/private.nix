@@ -38,7 +38,8 @@ in
             (w.site "Firefly III" "https://firefly.xaiya.dev" "si:fireflyiii")
             (w.site "Paperless" paperless "si:paperlessngx")
             (w.site "KitchenOwl" "https://kitchen.xaiya.dev" "mdi:silverware-fork-knife")
-            (w.site "Files" "https://files.xaiya.dev" "mdi:folder-network" // { alt-status-codes = [ 401 ]; })
+            (w.site "Files" "https://files.xaiya.dev" "mdi:folder-network" // { alt-status-codes = [ 207 ]; }) # webdav answers its root with a listing
+            (w.site "Radicale" "https://dav.xaiya.dev" "mdi:calendar-account")
           ];
         }
       ];

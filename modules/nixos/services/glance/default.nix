@@ -30,6 +30,7 @@ in
       "firefly.xaiya.dev"
       "kitchen.xaiya.dev"
       "files.xaiya.dev"
+      "dav.xaiya.dev"
     ];
 
     services = {

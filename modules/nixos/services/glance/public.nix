@@ -45,6 +45,7 @@ in
           title = "Services";
           sites = [
             (w.site "PDS" pds "si:bluesky" // { check-url = "${pds}/xrpc/_health"; })
+            (w.site "Shared calendar" "https://share.xaiya.dev/dav/public" "mdi:calendar-export")
           ];
         }
       ];

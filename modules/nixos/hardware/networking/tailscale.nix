@@ -61,6 +61,8 @@ in
           bind-interfaces = true;
           
           address = [ "/xaiya.dev/100.111.243.3" ];
+          server = [ "/share.xaiya.dev/1.1.1.1" ]; # lives on apple, ask the public dns instead
+
           no-resolv = true;
         };
       };

@@ -1,7 +1,6 @@
 {
   lib,
   config,
-  inputs,
   ...
 }:
 let
@@ -24,13 +23,9 @@ in
 
           behindProxy = true;
           directory = "/mnt/storage/webdav/";
-          permissions = "RCUD"; # users having access to this webdav should have complete access to it
-          users = [
-            {
-              username = "xaiya";
-              password = "{bcrypt}$2a$10$HfHSZ/HtbRBlgpTRT4XuK.NtLxz6hqrvr3Wj/NMBe0AgvkVIwEQRu";
-            } 
-          ];
+
+          # no users, so no login; only reachable through the vpn
+          permissions = "RCUD"; # everyone having access to this webdav should have complete access to it
         };
       };
 
