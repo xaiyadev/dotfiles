@@ -67,7 +67,7 @@ in
         bars = mkForce [ ];
 
         output."*" = {
-          bg = "${self}/assets/wallpaper/current.png fill";
+          bg = "${self}/assets/wallpaper/sadielove.jpeg fill";
         };
 
         colors =
@@ -220,6 +220,11 @@ in
 
         # Corners
         "corner_radius 13"
+
+        # Blur behind see-through windows (kitty)
+        "blur enable"
+        "blur_passes 2"
+        "blur_radius 2"
       ];
     };
 

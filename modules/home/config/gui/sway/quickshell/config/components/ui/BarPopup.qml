@@ -37,8 +37,7 @@ PanelWindow {
 
     // centred below the trigger, kept on screen
     function updatePosition(): void {
-        const barX = barWindow?.margins.left ?? 0;
-        const centre = barX + trigger.mapToItem(null, trigger.width / 2, 0).x;
+        const centre = trigger.mapToItem(null, trigger.width / 2, 0).x;
         const maxX = (screen ? screen.width : 0) - cardWidth - Theme.barMargin;
         cardX = Math.max(Theme.barMargin, Math.min(maxX, centre - cardWidth / 2));
     }
@@ -58,42 +57,42 @@ PanelWindow {
     visible: false
     onOpenChanged: if (open) visible = true
 
-    mask: Region { item: clipArea }
+    mask: Region {
+        x: popup.cardX
+        width: popup.cardWidth
+        height: stack.implicitHeight + Theme.popupGap
+    }
 
     // short delay so crossing the gap between trigger and card doesnt close it
     Timer {
         interval: 250
-        running: popup.open && !popup.triggerHovered && !bridge.containsMouse && !cardHover.hovered && !popup.extraHovered
+        running: popup.open && !popup.triggerHovered && !popup.bridgeHovered && !cardHover.hovered && !popup.extraHovered
         onTriggered: popup.close()
     }
 
     // space between the bar and the popup, allowing the curser to be their
-    // even tho the we are not officialy in the card anymore
-    MouseArea {
-        id: bridge
-        parent: popup.barWindow?.contentItem ?? null
-        z: -1
-        enabled: popup.open
-        x: popup.cardX - (popup.barWindow?.margins.left ?? 0)
-        width: popup.cardWidth
-        height: parent?.height ?? 0
-        hoverEnabled: true
-        acceptedButtons: Qt.NoButton
+    // even tho the we are not officialy in the card anymore; the bar reports where it is hovered
+    // (an item of ours parented into the bar window crashes quickshell when a screen goes away)
+    readonly property bool bridgeHovered: {
+        const x = barWindow?.hoverX ?? -1;
+        return x >= cardX && x <= cardX + cardWidth;
     }
 
     // the cards slide down out of this area
     Item {
         id: clipArea
-        x: popup.cardX
-        width: popup.cardWidth
-        height: stack.implicitHeight + Theme.popupGap
+        // wider than the cards so their glow doesnt get cut off
+        x: popup.cardX - Theme.glowPad
+        width: popup.cardWidth + 2 * Theme.glowPad
+        height: stack.implicitHeight + Theme.popupGap + Theme.glowPad
         clip: true
 
         HoverHandler { id: cardHover }
 
         ColumnLayout {
             id: stack
-            width: parent.width
+            x: Theme.glowPad
+            width: popup.cardWidth
             spacing: Theme.popupGap
 
             y: popup.open ? Theme.popupGap : -implicitHeight

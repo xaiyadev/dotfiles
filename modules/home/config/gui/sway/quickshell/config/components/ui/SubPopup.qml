@@ -48,6 +48,7 @@ PopupWindow {
     Card {
         id: card
         width: parent.width
+        glow: false // the window is only as big as the card
         padding: 8
         spacing: 2
 

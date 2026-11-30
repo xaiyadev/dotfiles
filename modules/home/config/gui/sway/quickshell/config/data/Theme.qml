@@ -43,4 +43,10 @@ Singleton {
     readonly property int barHeight: 36
     readonly property int barMargin: 10
     readonly property int popupGap: 8
+
+    // glow around the bar, cards and toasts; same color as `shadow_color` of the windows in sway,
+    // just see-through so it is more subtle. glowPad is the space a window has to leave for it
+    readonly property color glow: "#737c7f93"
+    readonly property int glowBlur: 10
+    readonly property int glowPad: glowBlur
 }

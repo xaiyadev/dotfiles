@@ -9,6 +9,7 @@ import QtQuick
 import QtQuick.Layouts
 
 import qs.components
+import qs.components.ui
 import qs.services
 import qs.data
 
@@ -52,9 +53,11 @@ PanelWindow {
     visible: toasts.length > 0
 
     anchors { top: true; right: true }
-    margins { top: Theme.popupGap; right: Theme.barMargin }
-    implicitWidth: 360
-    implicitHeight: column.implicitHeight
+    // glowPad of space around the toasts for their glow, taken off the margins again
+    margins { top: Math.max(0, Theme.popupGap - Theme.glowPad); right: Math.max(0, Theme.barMargin - Theme.glowPad) }
+    implicitWidth: 360 + 2 * Theme.glowPad
+    implicitHeight: column.implicitHeight + 2 * Theme.glowPad
+    mask: Region { item: column }
     color: "transparent"
 
     WlrLayershell.layer: WlrLayer.Overlay
@@ -68,7 +71,7 @@ PanelWindow {
 
     ColumnLayout {
         id: column
-        width: parent.width
+        anchors { top: parent.top; left: parent.left; right: parent.right; margins: Theme.glowPad }
         spacing: 8
 
         Repeater {
@@ -87,6 +90,12 @@ PanelWindow {
                 Component.onCompleted: {
                     opacity = 1;
                     sound.running = true;
+                }
+
+                Glow {
+                    radius: card.radius
+                    opacity: card.leaving ? 0 : 1
+                    Behavior on opacity { NumberAnimation { duration: Theme.fastAnimation } }
                 }
 
                 NotificationCard {

@@ -7,6 +7,7 @@ Rectangle {
     id: root
 
     default property alias content: inner.data
+    property bool glow: true
     property int padding: 16
     property alias spacing: inner.spacing
 
@@ -14,6 +15,8 @@ Rectangle {
     radius: Theme.radius
     color: Theme.base
     border { width: 1; color: Theme.surface0 }
+
+    Glow { visible: root.glow }
 
     ColumnLayout {
         id: inner
