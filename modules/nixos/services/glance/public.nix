@@ -2,6 +2,7 @@
 w:
 let
   pds = "https://pds.xaiya.dev";
+  share = "https://share.xaiya.dev";
 in
 {
   name = "Public";
@@ -45,7 +46,23 @@ in
           title = "Services";
           sites = [
             (w.site "PDS" pds "si:bluesky" // { check-url = "${pds}/xrpc/_health"; })
-            (w.site "Shared calendar" "https://share.xaiya.dev/dav/public" "mdi:calendar-export")
+          ];
+        }
+
+        # everything that is published through the share module, see systems/apple
+        # the titles end with the path on share.xaiya.dev a share of that kind is reachable under
+        {
+          type = "monitor";
+          title = "Shared · share.xaiya.dev";
+          sites = [
+            (w.site "Calendar · /dav/public" "${share}/dav/public" "mdi:calendar-export")
+
+            # a click opens the place where the shares are managed, the check asks the public address
+            (w.site "Photos · /photos" "https://photos.xaiya.dev/shared-links" "si:immich" // { check-url = "${share}/photos/healthcheck"; })
+            (w.site "Recipes · /kitchen" "https://kitchen.xaiya.dev" "mdi:silverware-fork-knife" // { check-url = "${share}/kitchen/api/health/8M4F88S8ooi4sMbLBfkkV7ctWwgibW6V"; })
+            (w.site "Documents · /paperless" "https://paperless.xaiya.dev/documents" "si:paperlessngx" // { check-url = "${share}/paperless/"; alt-status-codes = [ 302 404 ]; })
+
+            (w.status "Files · /files" "${share}/files/" "mdi:folder-network" // { alt-status-codes = [ 404 ]; })
           ];
         }
       ];

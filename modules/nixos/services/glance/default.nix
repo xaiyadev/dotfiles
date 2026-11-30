@@ -39,7 +39,10 @@ in
         environmentFile = config.age.secrets.glance-env.path;
 
         settings = {
-          server.port = 8280;
+          server = {
+            port = 8280;
+            assets-path = "${./assets}"; # own stylesheet
+          };
 
           # catppuccin mocha, flamingo accent
           theme = {
@@ -48,6 +51,8 @@ in
             primary-color = "0 59 88";
             positive-color = "115 54 76";
             negative-color = "347 70 65";
+
+            custom-css-file = "/assets/style.css";
           };
 
           pages = [

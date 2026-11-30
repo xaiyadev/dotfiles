@@ -1,0 +1,12 @@
+/* own stylesheet of the dashboard, glance serves this folder as /assets */
+
+/* monitor sites made with `w.status` have nothing to open: not clickable and greyed out */
+.monitor-site a[href$="#status"] {
+  pointer-events: none;
+  cursor: default;
+  color: var(--color-text-subdue);
+}
+
+.monitor-site:has(a[href$="#status"]) .monitor-site-icon {
+  opacity: 0.4;
+}

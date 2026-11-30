@@ -36,9 +36,39 @@ in
       share = {
         enable = true;
 
-        links."dav/public" = {
-          host = "dav.xaiya.dev";
-          path = "/xaiya/public"; # this path returns my ics file
+        links = {
+          # calendar "public" of radicale
+          "dav/public" = {
+            host = "dav.xaiya.dev";
+            path = "/xaiya/public"; # this path returns my ics file
+          };
+
+          # shared links of immich, they open as share.xaiya.dev/photos/<key>
+          "photos/" = {
+            host = "photos-share.xaiya.dev"; # the immich-public-proxy, not immich itself
+            path = "/share/";
+            preset = "immich";
+          };
+
+          # share links of paperless, they open as share.xaiya.dev/paperless/<code>
+          "paperless/" = {
+            host = "paperless.xaiya.dev";
+            path = "/share/";
+          };
+
+          # the files (not the folders) inside the folder "public" of the webdav server
+          "files/" = {
+            host = "files.xaiya.dev";
+            path = "/public/";
+            preset = "files";
+          };
+
+          # recipes of kitchenowl, they open as share.xaiya.dev/kitchen/recipe/<id>
+          "kitchen/" = {
+            host = "kitchen.xaiya.dev";
+            path = "/";
+            preset = "kitchenowl";
+          };
         };
       };
 
@@ -49,6 +79,11 @@ in
       };
     };
   };
+
+  # immich itself always hands out share.xaiya.dev/share/<key>, those links are sent on to /photos/<key>
+  services.nginx.virtualHosts."share.xaiya.dev".locations."/share/".extraConfig = ''
+    rewrite ^/share/(.*)$ /photos/$1 redirect;
+  '';
 
   # this is a public vps, we dont want others to ssh into it ( TODO: make this a public option? no ssh in general for public address?)
   services.openssh.openFirewall = mkForce false;

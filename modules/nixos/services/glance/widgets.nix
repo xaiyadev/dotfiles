@@ -9,6 +9,13 @@ lib: {
   # monitor site
   site = title: url: icon: { inherit title url icon; };
 
+  # monitor site without a page to open: not clickable and greyed out, only the status is shown
+  # ./assets/style.css finds these by the end of their url
+  status = title: url: icon: {
+    inherit title icon;
+    url = "${url}#status";
+  };
+
   # row of big clickable numbers, `value` is a go template expression
   # shows the http status instead of zeros when the request fails (e.g. wrong api key)
   statRow =
