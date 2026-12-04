@@ -2,14 +2,16 @@
 let
   cfg = config.sylveon.programs;
 in {
-  # if sone is installed also install the scrobbler
+  # if sone is installed also install the scrobbler (maybe someday multi-functional?)
   config = lib.mkIf (cfg.music-players != null && builtins.elem "tidal" cfg.music-players) {
     systemd.user.services.multi-scrobbler = {
+
       Unit = {
-        Description = "multi-scrobbler: SONE (MPRIS) -> teal.fm";
+        Description = "multi-scrobbler";
         After = [ "graphical-session.target" ];
         PartOf = [ "graphical-session.target" ];
       };
+
       Service = {
         ExecStart = lib.getExe pkgs.multi-scrobbler;
         Environment = [
@@ -18,7 +20,8 @@ in {
 
           "MPRIS_ID=sone"
           "MPRIS_WHITELIST=sone"
-          "MPRIS_TRANSFORMS=native"            # splits given artists into an array
+          "MPRIS_TRANSFORMS=native,musicbrainz" # split artists, then look the play up on MusicBrainz
+          "MB_PRESETS=default,native,sensible,fields" #  prefer official album releases
 
           # if both users are logged in it could give out an error
           #  TODO: if possible; do this with other users too? More global solution
