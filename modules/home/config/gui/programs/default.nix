@@ -1,7 +1,7 @@
 {
   imports = [
     ./vicinae.nix
-    ./anytype.nix
+    ./obsidian.nix
     ./librewolf.nix
     ./chromium.nix
     ./kitty.nix

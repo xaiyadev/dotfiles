@@ -11,7 +11,7 @@
       chromium.enable = true;
       discord.enable = true;
 
-      anytype.enable = true;
+      obsidian.enable = true;
 
       keepassxc.enable = true;
 
