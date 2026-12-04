@@ -2,6 +2,7 @@
   self,
   lib,
   config,
+  pkgs,
   ...
 }:
 let
@@ -46,14 +47,9 @@ in
       settings = {
         PermitRootLogin = "no";
 
-        # TODO: after setting up ssh
-        # PasswordAuthentication = false;
-        # KbdInteractiveAuthentication = false;
-        # PubkeyAuthentication = "yes";
-        # ChallengeResponseAuthentication = "no";
-        # UsePAM = false;
-        # UseDns = false;
-        # X11Forwarding = false;
+        # only allow ssh-key logins
+        PasswordAuthentication = false;
+        KbdInteractiveAuthentication = false;
 
         # Use key exchange algorithms recommended by `nixpkgs#ssh-audit`
         KexAlgorithms = [
@@ -78,8 +74,10 @@ in
         ClientAliveCountMax = 5;
         ClientAliveInterval = 60;
 
-        # TODO
-        # Banner = '''';
+        #  TODO: add versioning
+        Banner = toString (pkgs.writeText "ssh_banner" ''
+          Connected to ${config.system.name} @ Sylveon Network
+        '');
       };
     };
 

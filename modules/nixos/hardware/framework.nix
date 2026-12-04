@@ -1,12 +1,38 @@
-{ lib, config, ... }:
+{ 
+  lib, 
+  config, 
+  ... 
+}:
 let
-  inherit (lib) mkIf mkAfter;
+  inherit (lib) 
+    mkIf 
+    mkAfter
+    mkEnableOption
+    mkOption
+    ;
+  
+  inherit (lib.types)
+    str
+    ;
 
-  prof = config.sylveon.profiles;
+  cfg = config.sylveon.hardware.framework;
 in
 {
-  # framework is currently my only laptop, so setting this as a laptop setting
-  config = mkIf prof.laptop.enable {
+
+  options.sylveon.hardware.framework = {
+    enable = mkEnableOption "Enable framework device configuration";
+
+    keyboardIdProduct = mkOption {
+      type = str;
+      default = "0018";
+      description = ''
+        The keyboard product id. Used to disable keyboard if lid is closed
+        Default is just framework keyboard at the center
+      '';
+    };
+  };
+  
+  config = mkIf cfg.enable {
     # setup fan control for framework devices
     hardware.fw-fanctrl = {
       enable = true;
@@ -30,11 +56,9 @@ in
       };
     };
 
-    # Prevent wakeup from keyboard touch if lid is close,
-    # TODO: fix wrong configuration?
+    # Prevent wakeup from keyboard touch if lid is close
     services.udev.extraRules = mkAfter ''
-      SUBSYSTEM=="usb", DRIVERS=="usb", ATTRS{idVendor}=="32ac", ATTRS{idProduct}=="0012", ATTR{power/wakeup}="disabled", ATTR{driver/1-1.1.1.4/power/wakeup}="disabled"
-      SUBSYSTEM=="usb", DRIVERS=="usb", ATTRS{idVendor}=="32ac", ATTRS{idProduct}=="0014", ATTR{power/wakeup}="disabled", ATTR{driver/1-1.1.1.4/power/wakeup}="disabled"
+      ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="32ac", ATTR{idProduct}=="${cfg.keyboardIdProduct}", ATTR{power/wakeup}="disabled"
     '';
   };
 

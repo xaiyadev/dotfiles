@@ -16,6 +16,13 @@ let
   inherit (config.sylveon) users;
 in
 {
+
+  # import configurations that are user specific
+  imports = [
+    ./xaiya.nix
+    ./blmedia.nix
+  ];
+
   options.sylveon.users = mkOption {
     type = listOf str;
     default = [ ];

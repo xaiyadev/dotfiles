@@ -1,4 +1,3 @@
-# TODO: mindlessly coppied from isabel to make my tower work (framework burned.. oughh)
 {
   lib,
   pkgs,

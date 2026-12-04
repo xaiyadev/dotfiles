@@ -9,7 +9,6 @@ Singleton {
 
     // tray items that should be hidden
     readonly property list<string> hiddenTrayItems: [
-        "vicinae",     // launcher
         "nm-applet"    // network, see the Wi-Fi popup
     ]
 

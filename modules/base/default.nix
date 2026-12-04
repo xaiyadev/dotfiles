@@ -1,5 +1,5 @@
 {
   imports = [
-    ./users.nix # Configure and create users
+    ./users # Configure and create users
   ];
 }

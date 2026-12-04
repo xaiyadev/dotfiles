@@ -17,6 +17,7 @@
     ];
 
     hardware = {
+      framework.enable = true;
       cpu = "amd";
       gpu = "amd";
 
