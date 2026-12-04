@@ -49,7 +49,9 @@ PanelWindow {
         }
     }
 
-    screen: Quickshell.screens.find(s => s.name === I3.focusedMonitor?.name) ?? Quickshell.screens[0]
+    readonly property string focusedMonitor: I3.monitors.values.find(m => m.focused)?.name ?? ""
+    screen: Quickshell.screens.find(s => s.name === focusedMonitor) ?? Quickshell.screens[0]
+
     visible: toasts.length > 0
 
     anchors { top: true; right: true }
