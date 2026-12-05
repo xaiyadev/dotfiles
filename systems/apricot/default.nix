@@ -11,6 +11,9 @@
     users = [ "xaiya" ];
     hardware.cpu = "intel";
 
+    # internal server
+    networking.tailscale.server.enable = true;
+
     services = {
       docker.enable = true;
       nginx.enable = true;

@@ -1,12 +1,12 @@
 { lib, config, ... }:
 let
-  inherit (lib) mkMerge mkDefault mkEnableOption mkIf mkOption;
+  inherit (lib) mkDefault mkEnableOption mkIf mkOption;
+  inherit (lib.lists) optional;
   inherit (lib.types) bool listOf string;
 
   inherit (config.services) tailscale;
 
   cfg = config.sylveon.networking.tailscale;
-  prof = config.sylveon.profiles;
 in
 {
 
@@ -15,64 +15,66 @@ in
       default = true;
     };
 
-    isServer = mkOption {
-      type = bool;
-      default = prof.server.enable;
-      description = ''
-        Whether this tailscale device is a server or not
-      '';
+    server = { 
+      enable = mkOption {
+        type = bool;
+        default = false;
+        description = ''
+          Whether this tailscale device acts as the VPN server
+        '';
+      };
+
+      address = mkOption {
+        type = string;
+        default = "100.111.243.3";
+      };
     };
 
-    upFlags = mkOption {
+    defaultFlags = mkOption {
       type = (listOf string);
-      default = [ "" ];
+      default = [ ];
       description = ''
-        Which up flags to insert into tailscale      
+        Which flags should be used
       '';
     };
   };
 
-  config = mkIf cfg.enable (mkMerge [
-    {
-      networking.firewall = {
-        trustedInterfaces = [ "${tailscale.interfaceName}" ];
-        checkReversePath = "loose";
+
+  config = mkIf cfg.enable {
+    networking.firewall = {
+      # always allow trafic through the tailnet
+      trustedInterfaces = [ "${tailscale.interfaceName}" ];
       
-        allowedUDPPorts = [ tailscale.port ];
-      };
-      
-      services.tailscale = {
-          enable = true;
+      # allow the tailscale UDP port through the firewall
+      allowedUDPPorts = [ tailscale.port ];
+    };
+
+    services.tailscale = {
+      enable = true;
+      permitCertUid = "root";
+      useRoutingFeatures = mkDefault (if cfg.isServer then "server" else "client");
+
+      extraSetFlags =
+        cfg.defaultFlags
+          ++ "--ssh"
+          ++ optional cfg.server.enable "--advertise-exit-node";
+
+    };
             
-          permitCertUid = "root";
-          useRoutingFeatures = if cfg.isServer then "server" else "client";
-            
-          extraUpFlags = cfg.upFlags ++ [ "--ssh" ];
-        };
-    }
+    # use nftables directly rather than letting tailscaled guess
+    # <https://wiki.nixos.org/wiki/Tailscale#Native_nftables_Support_(Modern_Setup)>
+    systemd.services.tailscaled.environment = mkIf config.networking.nftables.enable {
+      TS_DEBUG_FIREWALL_MODE = "nftables";
+    };
 
-    (mkIf cfg.isServer { # TODO move?
-      # add a dnsmasq for the tailscale network
-      services.dnsmasq = {
-        enable = true;
-          
-        settings = {
-          listen-address = [ "100.111.243.3" ]; # apricot (server ip) should this be set as an option? TODO
-          bind-interfaces = true;
-          
-          address = [ "/xaiya.dev/100.111.243.3" ];
-          server = [ "/share.xaiya.dev/1.1.1.1" ]; # lives on apple, ask the public dns instead
-
-          no-resolv = true;
-        };
-      };
-
-      systemd.services.dnsmasq = {
-        after = [ "tailscaled.service" ];
-        requires = [ "tailscaled.service" ];
-      };
-    })
-
-
-  ]);
+    # server can't be client and client be server
+    assertions = [
+      (mkIf (cfg.isClient == cfg.isServer) {
+        assertion = false;
+        message = '' 
+          You cant be a server and a client at the same time
+        '';
+      })
+    ];
+  };
 }
