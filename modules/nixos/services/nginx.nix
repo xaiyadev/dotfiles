@@ -1,77 +1,63 @@
-{
-  lib,
+{ 
+  config, 
+  lib, 
   self,
-  config,
-  ...
+  ... 
 }:
 let
-  inherit (lib) mkIf mkEnableOption;
+  inherit (lib.options) 
+    mkOption
+    mkEnableOption
+    ;
+
+  inherit (lib.modules) 
+    mkIf
+    mkDefault
+    ;
+
+  inherit (lib.types) 
+    submodule
+    attrsOf
+    ;
 
   cfg = config.sylveon.services.nginx;
 in
 {
-  options.sylveon.services.nginx = {
-    enable = mkEnableOption "Enable Nginx proxy";
-    public = mkEnableOption "listening on every interface and opening 80/443, instead of only the tailnet";
+  # taken from: 
+  # https://github.com/getchoo/borealis/blob/6e5ad4fb14a0de172c64e0d6a9d6f63ed7df88e6/modules/nixos/mixins/nginx.nix
+  options = {
+    sylveon.services.nginx.enable = mkEnableOption "nginx";
+
+    services.nginx.virtualHosts = mkOption {
+      type = attrsOf (
+        submodule {
+          config = {
+            enableACME = mkDefault true;
+            forceSSL = mkDefault true;
+          };
+        }
+      );
+    };
   };
 
   config = mkIf cfg.enable {
-    age.secrets.cloudflare-acme.rekeyFile = "${self}/secrets/cloudflare-acme.age";
-
     users.users.nginx.extraGroups = [ "acme" ];
+    networking.firewall.allowedTCPPorts = [ 80 443 ];
 
-    networking.firewall.allowedTCPPorts = mkIf cfg.public [
-      80
-      443
-    ];
+    security.acme = {
+      acceptTerms = true;
+      defaults.email = "d.schumin@proton.me";
+    };
 
     services.nginx = {
       enable = true;
 
-      # only bind to tailscale ( TODO: should rewrite this into more detail for tailscale?)
-      defaultListenAddresses = mkIf (!cfg.public) [ "100.111.243.3" ];
-
+      recommendedBrotliSettings = true;
       recommendedGzipSettings = true;
       recommendedOptimisation = true;
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
-
-      # landing page for tailscale/private network only
-      virtualHosts."xaiya.dev" = mkIf (!cfg.public) {
-        useACMEHost = "xaiya.dev";
-        forceSSL = true;
-
-        locations."/" = {
-          return = "200 '<html><body>Loaded into the tailscale network correctly !</body></html>'";
-          extraConfig = ''
-            default_type text/html;
-          '';
-        };
-
-        extraConfig = "proxy_ssl_server_name on;";
-      };
-    };
-
-    security.acme = {
-      acceptTerms = true;
-
-      # public/cloudflare certificats
-      defaults = {
-        email = "d.schumin@proton.me";
-        group = "nginx";
-
-        dnsProvider = "cloudflare";
-        dnsResolver = "1.1.1.1:53";
-        webroot = null;
-
-        environmentFile = config.age.secrets.cloudflare-acme.path;
-      };
-
-      # certificats for the tailscale network
-      certs."xaiya.dev" = mkIf (!cfg.public) {
-        domain = "*.xaiya.dev";
-        extraDomainNames = [ "xaiya.dev" ]; # Using this because *. doesnt take the original
-      };
+      experimentalZstdSettings = true;
     };
   };
 }

@@ -20,57 +20,11 @@ in
       device = "/dev/vda";
     };
 
-    # the dnsmasq belongs to apricot; this vps is only a client
-    networking.tailscale.isServer = false;
-
     services = {
-      nginx = {
-        enable = true;
-        public = true; # Our vps handles the public traffic
-      };
+      nginx.enable = true;
 
       # services
       pds.enable = true;
-
-      # read-only links for sharing outside the tailnet
-      share = {
-        enable = true;
-
-        links = {
-          # calendar "public" of radicale
-          "dav/public" = {
-            host = "dav.xaiya.dev";
-            path = "/xaiya/public"; # this path returns my ics file
-          };
-
-          # shared links of immich, they open as share.xaiya.dev/photos/<key>
-          "photos/" = {
-            host = "photos-share.xaiya.dev"; # the immich-public-proxy, not immich itself
-            path = "/share/";
-            preset = "immich";
-          };
-
-          # share links of paperless, they open as share.xaiya.dev/paperless/<code>
-          "paperless/" = {
-            host = "paperless.xaiya.dev";
-            path = "/share/";
-          };
-
-          # the files (not the folders) inside the folder "public" of the webdav server
-          "files/" = {
-            host = "files.xaiya.dev";
-            path = "/public/";
-            preset = "files";
-          };
-
-          # recipes of kitchenowl, they open as share.xaiya.dev/kitchen/recipe/<id>
-          "kitchen/" = {
-            host = "kitchen.xaiya.dev";
-            path = "/";
-            preset = "kitchenowl";
-          };
-        };
-      };
 
       # system stats for the glance dashboard
       glance.agent = {

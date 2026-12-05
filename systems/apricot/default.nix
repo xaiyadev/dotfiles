@@ -15,9 +15,6 @@
     networking.tailscale.server.enable = true;
 
     services = {
-      docker.enable = true;
-      nginx.enable = true;
-
       # -- services
       immich.enable = true;
       kitchenowl.enable = true;

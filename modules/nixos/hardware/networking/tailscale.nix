@@ -26,7 +26,7 @@ in
 
       address = mkOption {
         type = string;
-        default = "100.111.243.3";
+        default = "100.111.243.3"; # this is apricot on my tailnet, may needs changing
       };
     };
 
@@ -66,6 +66,12 @@ in
     systemd.services.tailscaled.environment = mkIf config.networking.nftables.enable {
       TS_DEBUG_FIREWALL_MODE = "nftables";
     };
+
+    # so switches reapply changed flags
+    systemd.services.tailscaled-set = mkIf (tailscale.extraSetFlags != [ ]) {
+      serviceConfig.RemainAfterExit = true;
+    };
+
 
     # server can't be client and client be server
     assertions = [
