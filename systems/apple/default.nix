@@ -22,25 +22,12 @@ in
 
     services = {
       nginx.enable = true;
+      kanidm.enable = true;
 
       # services
-      pds.enable = true;
-
-      # system stats for the glance dashboard
-      glance.agent = {
-        enable = true;
-        address = "100.123.111.113";
-      };
+      #pds.enable = true;
     };
   };
-
-  # immich itself always hands out share.xaiya.dev/share/<key>, those links are sent on to /photos/<key>
-  services.nginx.virtualHosts."share.xaiya.dev".locations."/share/".extraConfig = ''
-    rewrite ^/share/(.*)$ /photos/$1 redirect;
-  '';
-
-  # this is a public vps, we dont want others to ssh into it ( TODO: make this a public option? no ssh in general for public address?)
-  services.openssh.openFirewall = mkForce false;
 
   # only ipv4 is used  TODO: set as option?
   # -> disabled in the kernel, so networkmanager can't turn it back on

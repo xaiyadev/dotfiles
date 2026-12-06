@@ -5,6 +5,13 @@
   ... 
 }:
 let
+  inherit (lib) 
+    concatMapAttrs
+    mapAttrs'
+    nameValuePair
+    filterAttrs
+    ;
+
   inherit (lib.options) 
     mkOption
     mkEnableOption
@@ -58,6 +65,28 @@ in
       recommendedProxySettings = true;
       recommendedTlsSettings = true;
       experimentalZstdSettings = true;
+
+      # merge all our systems configuration into one
+      # we filter through all our services and only use the once whom have the nginx proxy enabled
+      # then we generate the locatiosn entry based on that and merge it together
+      virtualHosts = concatMapAttrs (hostname: host: 
+        let
+          # check if the generated config is on the same machine or not
+          upstream = if hostname == config.networking.hostName then "127.0.0.1" else hostname;
+        in
+        mapAttrs' (_: s: nameValuePair s.domain {
+          locations."/" = {
+            proxyPass = "http://${upstream}:${toString s.port}";
+            proxyWebsockets = s.proxy.websockets;
+            extraConfig = s.proxy.extraConfig;
+          };
+        }) (filterAttrs (_: s: s.enable && (s.proxy.enable or false)) host.config.sylveon.services) 
+      ) self.nixosConfigurations;
+    };
+
+    systemd.services.nginx = {
+      after = [ "tailscaled.service" ];
+      wants = [ "tailscaled.service" ];
     };
   };
 }

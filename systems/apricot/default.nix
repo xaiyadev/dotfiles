@@ -12,20 +12,33 @@
     hardware.cpu = "intel";
 
     # internal server
-    networking.tailscale.server.enable = true;
+    networking.tailscale.isServer = true;
 
     services = {
       # -- services
-      immich.enable = true;
-      kitchenowl.enable = true;
-      webdav.enable = true;
-      paperless.enable = true;
-      radicale.enable = true;
-      glance.enable = true;
+      immich = {
+        enable = true;
+        host = "0.0.0.0";
 
-      firefly.enable = true;
-      
-      gameCloud.enable = true;
+        proxy.enable = true;
+      };
+
+      paperless = {
+        enable = true;
+        host = "0.0.0.0";
+
+        proxy.enable = true; 
+      };
+
+
+      #kitchenowl.enable = true;
+      #webdav.enable = true;
+      #radicale.enable = true;
+      #glance.enable = true;
+      #
+      #firefly.enable = true;
+      #
+      #gameCloud.enable = true;
     };
   };
 

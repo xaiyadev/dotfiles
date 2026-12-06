@@ -2,7 +2,7 @@
 let
   inherit (lib) mkDefault mkEnableOption mkIf mkOption;
   inherit (lib.lists) optional;
-  inherit (lib.types) bool listOf string;
+  inherit (lib.types) bool listOf str;
 
   inherit (config.services) tailscale;
 
@@ -15,23 +15,16 @@ in
       default = true;
     };
 
-    server = { 
-      enable = mkOption {
-        type = bool;
-        default = false;
-        description = ''
-          Whether this tailscale device acts as the VPN server
-        '';
-      };
-
-      address = mkOption {
-        type = string;
-        default = "100.111.243.3"; # this is apricot on my tailnet, may needs changing
-      };
+    isServer = mkOption {
+      type = bool;
+      default = false;
+      description = ''
+        Whether this tailscale device acts as the VPN server
+      '';
     };
 
     defaultFlags = mkOption {
-      type = (listOf string);
+      type = (listOf str);
       default = [ ];
       description = ''
         Which flags should be used
@@ -56,8 +49,8 @@ in
 
       extraSetFlags =
         cfg.defaultFlags
-          ++ "--ssh"
-          ++ optional cfg.server.enable "--advertise-exit-node";
+          ++ [ "--ssh" ]
+          ++ optional cfg.isServer "--advertise-exit-node";
 
     };
             
@@ -71,16 +64,5 @@ in
     systemd.services.tailscaled-set = mkIf (tailscale.extraSetFlags != [ ]) {
       serviceConfig.RemainAfterExit = true;
     };
-
-
-    # server can't be client and client be server
-    assertions = [
-      (mkIf (cfg.isClient == cfg.isServer) {
-        assertion = false;
-        message = '' 
-          You cant be a server and a client at the same time
-        '';
-      })
-    ];
   };
 }

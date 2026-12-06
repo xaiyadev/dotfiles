@@ -7,44 +7,127 @@
 }:
 let
   inherit (lib) mkIf;
-  inherit (self.lib.modules) mkService;
+  inherit (self.lib.modules) 
+    mkService 
+    mkSecret
+    ;
 
   cfg = config.sylveon.services.kanidm;
+  cfg' = config.sylveon.services;
+
   certDir = config.security.acme.certs.${cfg.domain}.directory;
+  certs = config.security.acme.certs.${cfg.domain};
 in
 {
   options.sylveon.services.kanidm = mkService "sso" { port = 8443; };
 
   config = mkIf cfg.enable {
-    services.kanidm = {
-      # has to be an explicit version, upgrades are one version at a time
-      package = pkgs.kanidm_1_12;
+    
+    age.secrets.kanidm-oauth2-immich = mkSecret {
+      file = "kanidm-oauth2-immich";
+      owner = "kanidm";
 
-      server = {
-        enable = true;
+      mode = "440";
+      generator.script = "alnum";
+    };
 
-        settings = {
-          version = "2";
-          inherit (cfg) domain;
-          origin = "https://${cfg.domain}";
-          bindaddress = "${cfg.host}:${toString cfg.port}";
-          tls_chain = "${certDir}/fullchain.pem";
-          tls_key = "${certDir}/key.pem";
+    services = {
+      kanidm = {
+        # has to be an explicit version, upgrades are one version at a time
+        package = pkgs.kanidmWithSecretProvisioning_1_12;
+        
+        server = {
+          enable = true;
+        
+          settings = {
+            version = "2";
+            inherit (cfg) domain;
+            origin = "https://${cfg.domain}";
+            bindaddress = "${cfg.host}:${toString cfg.port}";
+            tls_chain = "${certDir}/fullchain.pem";
+            tls_key = "${certDir}/key.pem";
+          };
         };
+        
+        provision = {
+          enable = true;
+        
+          persons = {
+            xaiya = {
+              displayName = "xaiya";
+              legalName = "xaiya";
+        
+              mailAddresses = [ "me@xaiya.dev" ];
+              groups = [
+                "immich.access"
+                "immich.admins"
+              ];
+            };
+        
+            sadie = {
+              displayName = "sadie";
+              legalName = "sadie";
+              mailAddresses = [ "sadieadler213@gmail.com" ];
+              groups = [
+                "immich.access"
+              ];
+            };
+          };
+        
+          groups = {
+            "immich.access" = {};
+            "immich.admins" = {};
+          };
+        
+          systems.oauth2 = {
+            immich = {
+              displayName = "Immich";
+              imageFile = pkgs.fetchurl {
+                url = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@d4b500dc40a8e1043b1581cabb7208892cf35472/svg/immich.svg";
+                hash = "sha256-pdSkOJnmP/x+lyRgNPf2PN/cQQqoA8VxPVRSkGAcTYk=";
+              };
+        
+              originUrl = [
+                "https://${cfg'.immich.domain}/auth/login"
+                "https://${cfg'.immich.domain}/api/oauth/mobile-redirect"
+              ];
+        
+              originLanding = "https://${cfg'.immich.domain}/";
+              basicSecretFile = config.age.secrets.kanidm-oauth2-immich.path;
+              preferShortUsername = true;
+
+              scopeMaps."immich.access" = [
+                "openid"
+                "email"
+                "profile"
+              ];
+        
+              claimMaps.immich_role = {
+                joinType = "array";
+                valuesByGroup = {
+                  "immich.access" = [ "user" ];
+                  "immich.admins" = [ "admin" ];
+                };
+              };
+            };
+          };
+        };
+      };
+
+      nginx.virtualHosts.${cfg.domain} = {
+        locations."/".proxyPass = "https://${config.services.kanidm.server.settings.bindaddress}";
       };
     };
 
-    # the cert belongs to the group of nginx
-    users.users.kanidm.extraGroups = [ config.services.nginx.group ];
     security.acme.certs.${cfg.domain}.reloadServices = [ "kanidm.service" ];
 
-    services.nginx.virtualHosts.${cfg.domain}.locations."/" = {
-      proxyPass = "https://${cfg.host}:${toString cfg.port}";
-
-      extraConfig = ''
-        proxy_ssl_server_name on;
-        proxy_ssl_name ${cfg.domain};
-      '';
+    systemd.services.kanidm = {
+      after = [ "acme-${cfg.domain}.service" ];
+      serviceConfig = {
+        RestartSec = "60";
+        SupplementaryGroups = [ certs.group ];
+        BindReadOnlyPaths = [ certDir ];
+      };
     };
   };
 }

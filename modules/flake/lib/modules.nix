@@ -1,5 +1,6 @@
 { 
   lib, 
+  self,
   ... 
 }:
 let
@@ -31,6 +32,9 @@ let
       # this assumes that you have an external drive mounted on '/mnt/storage'
       dataDir ? "/mnt/storage/services/${name}",
 
+      # changes to the generated proxy settings
+      proxy ? {},
+
       extraConfig ? {}
     }:
     {
@@ -40,10 +44,34 @@ let
       host = lib.mkOption { type = lib.types.str; default = host; };
       port = lib.mkOption { type = lib.types.port; default = port; };
       dataDir = lib.mkOption { type = lib.types.path; default = dataDir; };
+
+      # proxy settings returning given data from mkService or using the default
+      proxy = {
+        enable = lib.mkOption { type = lib.types.bool; default = proxy.enable or false; }; 
+        websockets = lib.mkOption { type = lib.types.bool; default = proxy.websockets or false; };
+        extraConfig = lib.mkOption { type = lib.types.lines; default = proxy.extraConfig or ""; };
+      };
+
     } // extraConfig;
+
+    /**
+      Create secrets
+    */
+    mkSecret =
+      {
+        file,
+        ...
+      }@args:
+      let
+        args' = removeAttrs args [ "file" ];
+      in
+      {
+        rekeyFile = "${self}/secrets/${file}.age";
+      } // args';
 in
 {
   inherit 
     mkService
+    mkSecret
     ;
 }

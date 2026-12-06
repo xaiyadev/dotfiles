@@ -24,7 +24,7 @@
       yubikey.enable = true;
     };
 
-    services.docker.enable = true;
+    # services.docker.enable = true;
   };
   
   #  TODO: find a spot to safe this
