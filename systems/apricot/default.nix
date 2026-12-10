@@ -18,25 +18,21 @@
       # -- services
       immich = {
         enable = true;
-        host = "0.0.0.0";
-
         proxy.enable = true;
       };
 
       paperless = {
         enable = true;
-        host = "0.0.0.0";
-
         proxy.enable = true; 
       };
+
+      firefly.enable = true;
 
 
       #kitchenowl.enable = true;
       #webdav.enable = true;
       #radicale.enable = true;
       #glance.enable = true;
-      #
-      #firefly.enable = true;
       #
       #gameCloud.enable = true;
     };

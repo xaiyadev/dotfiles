@@ -19,7 +19,7 @@ let
   certs = config.security.acme.certs.${cfg.domain};
 in
 {
-  options.sylveon.services.kanidm = mkService "sso" { port = 8443; };
+  options.sylveon.services.kanidm = mkService config "sso" { port = 8443; };
 
   config = mkIf cfg.enable {
     

@@ -10,6 +10,7 @@ let
     # Arguments
 
     - [name]: The name of the service
+    - [config]: the modules current config
       - [port]: The port used by the service
       - [host]: The address the service listens on, only itself if left empty
       - [description]: Teh description of the module, just the name if left empty
@@ -23,11 +24,20 @@ let
     ```
   */
   mkService = 
+    config: # needed because if we try to load it from this file it would take the flake config not the nixos modules config
     name: 
     {
       port,
-      host ? "127.0.0.1",
       description ? name,
+
+      # if nginx runs on the machine the 'localhost' range is enough
+      # other devices need to reach it if no nginx is there (through tailscale for example)
+      # so we give it 0.0.0.0 instead
+      host ? 
+        if config.sylveon.services.nginx.enable 
+        then "127.0.0.1" 
+        else "0.0.0.0"
+      ,
 
       # this assumes that you have an external drive mounted on '/mnt/storage'
       dataDir ? "/mnt/storage/services/${name}",

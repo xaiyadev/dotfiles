@@ -15,7 +15,7 @@ let
 in
 {
 
-  options.sylveon.services.immich = mkService "immich" { 
+  options.sylveon.services.immich = mkService config "immich" { 
     port = 2283; 
     proxy = {
       websockets = true;

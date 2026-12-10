@@ -12,7 +12,7 @@ let
 in
 {
 
-  options.sylveon.services.paperless = mkService "paperless" { port = 28981; };
+  options.sylveon.services.paperless = mkService config "paperless" { port = 28981; };
 
 
 
