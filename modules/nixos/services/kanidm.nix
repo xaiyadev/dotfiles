@@ -39,6 +39,14 @@ in
       generator.script = "alnum";
     };
 
+    age.secrets.kanidm-oauth2-kitchenowl = mkSecret {
+      file = "kanidm-oauth2-kitchenowl";
+      owner = "kanidm";
+
+      mode = "440";
+      generator.script = "alnum";
+    };
+
     services = {
       kanidm = {
         # has to be an explicit version, upgrades are one version at a time
@@ -70,6 +78,7 @@ in
                 "immich.access"
                 "immich.admins"
                 "paperless.access"
+                "kitchenowl.access"
               ];
             };
         
@@ -85,8 +94,8 @@ in
         
           groups = {
             "immich.access" = {};
-            "immich.admins" = {};
             "paperless.access" = {};
+            "kitchenowl.access" = {};
           };
         
           systems.oauth2 = {
@@ -130,6 +139,25 @@ in
               preferShortUsername = true;
 
               scopeMaps."paperless.access" = [
+                "openid"
+                "email"
+                "profile"
+              ];
+            };
+
+            kitchenowl = {
+              displayName = "KitchenOwl";
+
+              originUrl = [
+                "https://${cfg'.kitchenowl.domain}/signin/redirect"
+                "kitchenowl:/signin/redirect"
+              ];
+
+              originLanding = "https://${cfg'.kitchenowl.domain}/";
+              basicSecretFile = config.age.secrets.kanidm-oauth2-kitchenowl.path;
+              preferShortUsername = true;
+
+              scopeMaps."kitchenowl.access" = [
                 "openid"
                 "email"
                 "profile"

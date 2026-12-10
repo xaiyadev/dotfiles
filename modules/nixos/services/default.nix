@@ -5,6 +5,7 @@
 
     ./firefly
     ./immich.nix
+    ./kitchenowl.nix
     ./paperless.nix
     ./radicale.nix
     ./webdav.nix

@@ -26,10 +26,13 @@
         proxy.enable = true; 
       };
 
+      kitchenowl = {
+        enable = true;
+        proxy.enable = true;
+      };
+
       firefly.enable = true;
 
-
-      #kitchenowl.enable = true;
       webdav.enable = true;
       radicale.enable = true;
     };
