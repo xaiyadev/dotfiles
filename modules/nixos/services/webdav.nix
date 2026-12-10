@@ -1,0 +1,35 @@
+{
+  lib,
+  self,
+  config,
+  ...
+}:
+let
+  inherit (self.lib.modules) mkService;
+  inherit (lib) mkIf;
+
+  cfg = config.sylveon.services.webdav;
+  webdav = config.services.webdav;
+in
+{
+
+  options.sylveon.services.webdav = mkService config "webdav" { port = 6065; };
+
+  config = mkIf cfg.enable {
+    systemd.tmpfiles.rules = [
+      "d ${cfg.dataDir} 0750 ${webdav.user} ${webdav.group} -"
+    ];
+
+    services.webdav = {
+      enable = true;
+
+      settings = {
+        address = cfg.host;
+        inherit (cfg) port;
+
+        directory = cfg.dataDir;
+        permissions = "RCUD";
+      };
+    };
+  };
+}

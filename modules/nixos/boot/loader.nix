@@ -1,6 +1,11 @@
 { lib, config, ... }:
 let
-  inherit (lib) mkForce mkOption mkEnableOption;
+  inherit (lib) 
+    mkForce 
+    mkOption 
+    mkEnableOption
+    mkDefault
+    ;
   inherit (lib.types) enum str;
 
   cfg = config.sylveon.boot;
@@ -39,7 +44,7 @@ in
 
         configurationLimit = 3;
 
-        useOSProber = true;
+        useOSProber = mkDefault true;
         efiSupport = cfg.efi.enable;
       };
     };

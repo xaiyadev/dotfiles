@@ -1,13 +1,4 @@
 {
-  modulesPath,
-  ...
-}:
-{
-  # TODO: fix
-  imports = [
-    (modulesPath + "/installer/scan/not-detected.nix")
-  ];
-
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/4f4e0f4d-30d9-4f5f-9a6c-b2f1eabc2554";
       fsType = "ext4";

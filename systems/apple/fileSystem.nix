@@ -1,10 +1,4 @@
-{ modulesPath, ... }:
-
 {
-  imports =
-    [ (modulesPath + "/profiles/qemu-guest.nix")
-    ];
-
   fileSystems."/" =
     { device = "/dev/disk/by-uuid/e5641cc1-6827-4e37-8120-ca900e10e74d";
       fsType = "ext4";

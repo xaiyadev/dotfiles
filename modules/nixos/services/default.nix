@@ -6,5 +6,7 @@
     ./firefly
     ./immich.nix
     ./paperless.nix
+    ./radicale.nix
+    ./webdav.nix
   ];
 }

@@ -10,11 +10,11 @@ let
   prof = config.sylveon.profiles;
 in
 {
-  sylveon.packages = {
+  sylveon.packages = mkIf prof.graphical.enable {
     inherit (pkgs) networkmanagerapplet; # GUI tool for networking
   };
 
-  networking.networkmanager = {
+  networking.networkmanager = mkIf (config.sylveon.hardware.cloud == null) {
     enable = true;
     dns = "systemd-resolved";
 

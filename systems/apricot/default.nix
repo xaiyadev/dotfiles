@@ -30,8 +30,8 @@
 
 
       #kitchenowl.enable = true;
-      #webdav.enable = true;
-      #radicale.enable = true;
+      webdav.enable = true;
+      radicale.enable = true;
     };
   };
 

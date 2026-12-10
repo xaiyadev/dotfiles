@@ -6,6 +6,7 @@ in
 
   imports = [
     ./networkmanager.nix
+    ./davfs.nix
     ./openssh.nix
     ./tailscale.nix
     ./systemd.nix
