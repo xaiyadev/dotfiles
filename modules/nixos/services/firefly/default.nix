@@ -34,10 +34,6 @@ in
         { pkgs, ... }: ''echo "base64:$(${pkgs.openssl}/bin/openssl rand -base64 32)" '';
     };
 
-    # fix 'Firefly III is unable to format monetary' bug
-    #  TODO: move?
-    i18n.extraLocales = [ "en_GB.UTF-8/UTF-8" ];
-
     services = {
       firefly-iii = {
         enable = true;

@@ -32,9 +32,6 @@
       #kitchenowl.enable = true;
       #webdav.enable = true;
       #radicale.enable = true;
-      #glance.enable = true;
-      #
-      #gameCloud.enable = true;
     };
   };
 

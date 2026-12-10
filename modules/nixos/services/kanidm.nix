@@ -31,6 +31,14 @@ in
       generator.script = "alnum";
     };
 
+    age.secrets.kanidm-oauth2-paperless = mkSecret {
+      file = "kanidm-oauth2-paperless";
+      owner = "kanidm";
+
+      mode = "440";
+      generator.script = "alnum";
+    };
+
     services = {
       kanidm = {
         # has to be an explicit version, upgrades are one version at a time
@@ -61,6 +69,7 @@ in
               groups = [
                 "immich.access"
                 "immich.admins"
+                "paperless.access"
               ];
             };
         
@@ -77,6 +86,7 @@ in
           groups = {
             "immich.access" = {};
             "immich.admins" = {};
+            "paperless.access" = {};
           };
         
           systems.oauth2 = {
@@ -109,6 +119,21 @@ in
                   "immich.admins" = [ "admin" ];
                 };
               };
+            };
+
+            paperless = {
+              displayName = "Paperless";
+
+              originUrl = "https://${cfg'.paperless.domain}/accounts/oidc/kanidm/login/callback/";
+              originLanding = "https://${cfg'.paperless.domain}/";
+              basicSecretFile = config.age.secrets.kanidm-oauth2-paperless.path;
+              preferShortUsername = true;
+
+              scopeMaps."paperless.access" = [
+                "openid"
+                "email"
+                "profile"
+              ];
             };
           };
         };
