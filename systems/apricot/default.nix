@@ -31,6 +31,11 @@
         proxy.enable = true;
       };
 
+      wakatime = {
+        enable = true;
+        proxy.enable = true;
+      };
+
       firefly.enable = true;
 
       webdav.enable = true;

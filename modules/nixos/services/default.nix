@@ -9,6 +9,7 @@
     ./paperless.nix
     ./pds.nix
     ./radicale.nix
+    ./wakatime.nix
     ./webdav.nix
   ];
 }

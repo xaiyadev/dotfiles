@@ -29,7 +29,7 @@ in
   config = mkMerge [
     (let
       # generate secrets based on the given services
-      services = [ "immich" "paperless" "kitchenowl" "pds" ];
+      services = [ "immich" "paperless" "kitchenowl" "pds" "wakatime" ];
       mkClientSecret = name: nameValuePair "kanidm-oauth2-${name}" (
         mkIf (cfg.enable || cfg'.${name}.enable) (mkSecret {
           file = "kanidm-oauth2-${name}";
@@ -78,6 +78,7 @@ in
                   "paperless.access"
                   "kitchenowl.access"
                   "pds.access"
+                  "wakatime.access"
                 ];
               };
           
@@ -96,6 +97,7 @@ in
               "paperless.access" = {};
               "kitchenowl.access" = {};
               "pds.access" = {};
+              "wakatime.access" = {};
             };
           
             systems.oauth2 = {
@@ -173,6 +175,22 @@ in
                 preferShortUsername = true;
       
                 scopeMaps."pds.access" = [
+                  "openid"
+                  "email"
+                  "profile"
+                ];
+              };
+
+              wakatime = {
+                displayName = "Wakatime";
+
+                originUrl = "https://${cfg'.wakatime.domain}/oidc/kanidm/callback";
+                originLanding = "https://${cfg'.wakatime.domain}/";
+                basicSecretFile = config.age.secrets.kanidm-oauth2-wakatime.path;
+                preferShortUsername = true;
+                allowInsecureClientDisablePkce = true;
+
+                scopeMaps."wakatime.access" = [
                   "openid"
                   "email"
                   "profile"
