@@ -28,8 +28,6 @@ in
         file = "kitchenowl-jwt";
         generator.script = "alnum";
       };
-
-      kanidm-oauth2-kitchenowl = mkSecret { file = "kanidm-oauth2-kitchenowl"; };
     };
 
     virtualisation.oci-containers.containers.kitchenowl = {

@@ -1,0 +1,90 @@
+{
+  lib,
+  self,
+  config,
+  ...
+}:
+let
+  inherit (self.lib.modules)
+    mkService
+    mkSecret
+    ;
+  inherit (lib) mkIf;
+
+  cfg = config.sylveon.services.pds;
+  kanidm = config.sylveon.services.kanidm;
+in
+{
+
+  options.sylveon.services.pds = mkService config "pds" {
+    port = 3000;
+
+    proxy = {
+      websockets = true;
+      extraConfig = ''
+        client_max_body_size 10G;
+
+        proxy_buffering    off;
+        proxy_read_timeout 86400s;
+        proxy_send_timeout 86400s;
+      '';
+    };
+  };
+
+  config = mkIf cfg.enable {
+    age.secrets = {
+      pds-env = mkSecret {
+        file = "pds.env";
+        generator.script =
+          { pkgs, ... }:
+          ''
+            for var in JWT_SECRET DPOP_SECRET MASTER_KEY; do
+              echo "$var=$(${pkgs.openssl}/bin/openssl rand -base64 48)"
+            done
+          '';
+      };
+
+      pds-oidc-env = mkSecret {
+        file = "pds-oidc.env";
+      
+        generator = {
+          dependencies = [ config.age.secrets.kanidm-oauth2-pds ];
+          script =
+            { lib, decrypt, deps, ... }:
+            ''
+              echo "SSO_OIDC_CLIENT_SECRET=$(${decrypt} ${(lib.head deps).file})"
+            '';
+        };
+      };
+    };
+
+    services.tranquil-pds = {
+      enable = true;
+      inherit (cfg) dataDir;
+
+      database.createLocally = true;
+
+      environmentFiles = [
+        config.age.secrets.pds-env.path
+        config.age.secrets.pds-oidc-env.path
+      ];
+
+      settings.server = {
+        inherit (cfg) host port;
+        hostname = cfg.domain;
+
+        trusted_proxy_count = 1;
+        disable_account_verification_gate = true;
+      };
+
+      settings.sso.oidc = {
+        enabled = true;
+        client_id = "pds";
+        issuer = "https://${kanidm.domain}/oauth2/openid/pds";
+        display_name = "Kanidm";
+      };
+    };
+
+    systemd.services.tranquil-pds.serviceConfig.ReadWritePaths = [ cfg.dataDir ];
+  };
+}

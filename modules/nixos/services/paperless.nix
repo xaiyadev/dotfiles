@@ -23,11 +23,6 @@ in
 
   config = mkIf cfg.enable {
     age.secrets = {
-      kanidm-oauth2-paperless = mkSecret {
-        file = "kanidm-oauth2-paperless";
-        generator.script = "alnum";
-      };
-
       # env settings for paperless that need to be hidden
       paperless-env = mkSecret {
         file = "paperless-oidc.env";

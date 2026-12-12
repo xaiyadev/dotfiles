@@ -15,8 +15,10 @@
       nginx.enable = true;
       kanidm.enable = true;
 
-      # services
-      #pds.enable = true;
+      pds = {
+        enable = true;
+        proxy.enable = true;
+      };
     };
   };
 
