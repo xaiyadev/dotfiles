@@ -15,6 +15,7 @@
       nginx.enable = true;
       postgres.enable = true;
       kanidm.enable = true;
+      glance-agent.enable = true;
 
       pds = {
         enable = true;

@@ -5,6 +5,7 @@
     ./postgres.nix
 
     ./firefly
+    ./glance
     ./home-assistant.nix
     ./immich.nix
     ./kitchenowl.nix

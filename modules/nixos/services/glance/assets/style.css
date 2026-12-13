@@ -1,0 +1,9 @@
+.monitor-site:has(a[href$="#planned"]) {
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.monitor-site:has(a[href$="#planned"]) .list-horizontal-text,
+.monitor-site:has(a[href$="#planned"]) .monitor-site-status-icon {
+  display: none;
+}

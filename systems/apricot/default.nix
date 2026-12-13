@@ -43,6 +43,10 @@
       webdav.enable = true;
       radicale.enable = true;
       home-assistant.enable = true;
+      glance = {
+        enable = true;
+        proxy.enable = true;
+      };
     };
   };
 

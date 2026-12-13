@@ -1,0 +1,11 @@
+{{ $recs := .JSON.Array "records" }}
+{{ if eq (len $recs) 0 }}
+  <p class="color-subdue">Nothing played yet</p>
+{{ else }}
+  {{ $s := index $recs 0 }}
+  {{ $exp := $s.String "value.expiry" | parseTime "rfc3339" }}
+  {{ if $exp.After now }}<p class="size-h6 color-positive">NOW PLAYING</p>{{ else }}<p class="size-h6 color-subdue">LAST PLAYED</p>{{ end }}
+  <p class="color-highlight size-h4 text-truncate">{{ $s.String "value.item.trackName" }}</p>
+  <p class="text-truncate">{{ range $i, $a := $s.Array "value.item.artists" }}{{ if $i }}, {{ end }}{{ $a.String "artistName" }}{{ end }}</p>
+  <p class="size-h6 color-subdue text-truncate">{{ $s.String "value.item.releaseName" }}</p>
+{{ end }}
