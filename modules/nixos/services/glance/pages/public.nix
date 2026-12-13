@@ -49,7 +49,6 @@ in
             (w.site "PDS" pds "si:bluesky" // { check-url = "${pds}/xrpc/_health"; })
             (w.site "Kanidm" kanidm "mdi:account-key" // { check-url = "${kanidm}/status"; })
             (w.planned "Mail" "mdi:email")
-            (w.planned "Borg" "mdi:backup-restore")
           ];
         }
       ];

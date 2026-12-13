@@ -47,7 +47,6 @@ w:
           sites = [
             (w.site "Files" (w.url "webdav") "mdi:folder-network" // { alt-status-codes = [ 207 ]; }) # webdav answers its root with a listing
             (w.site "Radicale" (w.url "radicale") "mdi:calendar-account")
-            (w.planned "Borg" "mdi:backup-restore")
           ];
         }
       ];
