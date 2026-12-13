@@ -9,7 +9,9 @@ let
     mkService
     mkSecret
     ;
-  inherit (lib) mkIf;
+  inherit (lib)
+    mkIf
+    ;
 
   cfg = config.sylveon.services.paperless;
   kanidm = config.sylveon.services.kanidm;
@@ -60,6 +62,8 @@ in
       };
     };
 
+    sylveon.services.postgres.databases = [ "paperless" ];
+
     services = {
       paperless = {
         enable = true;
@@ -74,8 +78,19 @@ in
         settings = {
           PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
           PAPERLESS_SOCIALACCOUNT_AUTO_SIGNUP = true;
+
+          PAPERLESS_DBENGINE = "postgresql";
+          PAPERLESS_DBHOST = "/run/postgresql";
+          PAPERLESS_DBNAME = "paperless";
+          PAPERLESS_DBUSER = "paperless";
         };
       };
+    };
+
+    # only wait for scheduler because the other services depend on it
+    systemd.services.paperless-scheduler = {
+      requires = [ "postgresql.target" ];
+      after = [ "postgresql.target" ];
     };
   };
 }

@@ -58,16 +58,18 @@ in
       };
     };
 
+    sylveon.services.postgres.databases = [ "tranquil-pds" ];
+
     services.tranquil-pds = {
       enable = true;
       inherit (cfg) dataDir;
-
-      database.createLocally = true;
 
       environmentFiles = [
         config.age.secrets.pds-env.path
         config.age.secrets.pds-oidc-env.path
       ];
+
+      settings.database.url = "postgresql:///tranquil-pds?host=/run/postgresql";
 
       settings.server = {
         inherit (cfg) host port;
@@ -85,6 +87,11 @@ in
       };
     };
 
-    systemd.services.tranquil-pds.serviceConfig.ReadWritePaths = [ cfg.dataDir ];
+    systemd.services.tranquil-pds = {
+      requires = [ "postgresql.target" ];
+      after = [ "postgresql.target" ];
+
+      serviceConfig.ReadWritePaths = [ cfg.dataDir ];
+    };
   };
 }

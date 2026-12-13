@@ -15,6 +15,8 @@
     networking.tailscale.isServer = true;
 
     services = {
+      postgres.enable = true;
+
       # -- services
       immich = {
         enable = true;
@@ -40,6 +42,7 @@
 
       webdav.enable = true;
       radicale.enable = true;
+      home-assistant.enable = true;
     };
   };
 

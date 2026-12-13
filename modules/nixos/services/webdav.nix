@@ -13,7 +13,10 @@ let
 in
 {
 
-  options.sylveon.services.webdav = mkService config "webdav" { port = 6065; };
+  options.sylveon.services.webdav = mkService config "webdav" {
+    port = 6065;
+    domain = "apricot:6065";
+  };
 
   config = mkIf cfg.enable {
     systemd.tmpfiles.rules = [

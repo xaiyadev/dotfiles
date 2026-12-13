@@ -43,10 +43,10 @@ in
       };
     };
 
+    sylveon.services.postgres.databases = [ "wakapi" ];
+
     services.wakapi = {
       enable = true;
-
-      database.createLocally = true;
 
       environmentFiles = [
         config.age.secrets.wakatime-env.path
@@ -63,7 +63,7 @@ in
 
         db = {
           dialect = "postgres";
-          host = "127.0.0.1";
+          host = "/run/postgresql";
           port = 5432;
           user = "wakapi";
           name = "wakapi";

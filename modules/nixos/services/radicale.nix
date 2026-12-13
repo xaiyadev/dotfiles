@@ -13,7 +13,10 @@ let
 in
 {
 
-  options.sylveon.services.radicale = mkService config "radicale" { port = 5232; };
+  options.sylveon.services.radicale = mkService config "radicale" {
+    port = 5232;
+    domain = "apricot:5232";
+  };
 
   config = mkIf cfg.enable {
     # create the needed folders

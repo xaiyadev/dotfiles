@@ -29,6 +29,8 @@ in
   };
 
   config = mkIf cfg.enable {
+    sylveon.services.postgres.databases = [ "immich" ];
+
     services.immich = {
       enable = true;
       inherit (cfg) host port;
@@ -36,6 +38,7 @@ in
       # no gpu accelaration cuz no gpu
 
       mediaLocation = cfg.dataDir;
+      database.createDB = false;
 
       settings = {
         server = {

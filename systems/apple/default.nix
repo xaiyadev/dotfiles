@@ -13,6 +13,7 @@
 
     services = {
       nginx.enable = true;
+      postgres.enable = true;
       kanidm.enable = true;
 
       pds = {

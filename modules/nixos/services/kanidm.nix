@@ -56,10 +56,14 @@ in
             settings = {
               version = "2";
               inherit (cfg) domain;
+
               origin = "https://${cfg.domain}";
               bindaddress = "${cfg.host}:${toString cfg.port}";
+
               tls_chain = "${certDir}/fullchain.pem";
               tls_key = "${certDir}/key.pem";
+
+              online_backup.versions = 7;
             };
           };
           
@@ -79,6 +83,8 @@ in
                   "kitchenowl.access"
                   "pds.access"
                   "wakatime.access"
+                  "home-assistant.access"
+                  "home-assistant.admins"
                 ];
               };
           
@@ -88,6 +94,7 @@ in
                 mailAddresses = [ "sadieadler213@gmail.com" ];
                 groups = [
                   "immich.access"
+                  "home-assistant.access"
                 ];
               };
             };
@@ -98,6 +105,8 @@ in
               "kitchenowl.access" = {};
               "pds.access" = {};
               "wakatime.access" = {};
+              "home-assistant.access" = {};
+              "home-assistant.admins" = {};
             };
           
             systems.oauth2 = {
@@ -195,6 +204,26 @@ in
                   "email"
                   "profile"
                 ];
+              };
+
+              home-assistant = {
+                displayName = "Home Assistant";
+
+                originUrl = "http://${cfg'.home-assistant.domain}/auth/oidc/callback";
+                originLanding = "http://${cfg'.home-assistant.domain}/";
+                public = true;
+                preferShortUsername = true;
+
+                scopeMaps."home-assistant.access" = [
+                  "openid"
+                  "email"
+                  "profile"
+                ];
+
+                claimMaps.home_assistant_role = {
+                  joinType = "array";
+                  valuesByGroup."home-assistant.admins" = [ "admin" ];
+                };
               };
             };
           };

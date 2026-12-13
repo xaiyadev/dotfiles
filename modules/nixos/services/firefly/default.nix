@@ -20,6 +20,7 @@ in
 
   options.sylveon.services.firefly = mkService config "firefly" { 
     port = 8050; 
+    domain = "apricot:8050";
     dataDir = "/mnt/storage/services/firefly-iii";
   };
 
@@ -34,6 +35,8 @@ in
         { pkgs, ... }: ''echo "base64:$(${pkgs.openssl}/bin/openssl rand -base64 32)" '';
     };
 
+    sylveon.services.postgres.databases = [ firefly.user ];
+
     services = {
       firefly-iii = {
         enable = true;
@@ -44,13 +47,19 @@ in
         virtualHost = hostname;
 
         settings = {
-          APP_URL = "http://${hostname}:${toString cfg.port}";
-
+          # global app settings
+          APP_URL = "http://${cfg.domain}";
           APP_ENV = "production";
           APP_KEY_FILE = config.age.secrets.firefly-app-key.path;
 
+          # timezones/local
           TZ = "Europe/Berlin";
           DEFAULT_LANGUAGE = "en_EN";
+
+          # database
+          DB_CONNECTION = "pgsql";
+          DB_DATABASE = firefly.user;
+          DB_USERNAME = firefly.user;
         };
       };
 

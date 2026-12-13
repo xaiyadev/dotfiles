@@ -14,6 +14,7 @@ let
       - [port]: The port used by the service
       - [host]: The address the service listens on, only itself if left empty
       - [description]: Teh description of the module, just the name if left empty
+      - [domain]: The address the service is reached at, "<name>.xaiya.dev" if left empty
       - [dataDir]: Where the data of the service is going to be stored
       - [extraConfig]: if the config needs extra options
 
@@ -29,6 +30,7 @@ let
     {
       port,
       description ? name,
+      domain ? "${name}.xaiya.dev",
 
       # if nginx runs on the machine the 'localhost' range is enough
       # other devices need to reach it if no nginx is there (through tailscale for example)
@@ -50,7 +52,7 @@ let
     {
       enable = lib.mkEnableOption description;
 
-      domain = lib.mkOption { type = lib.types.str; default = "${name}.xaiya.dev"; };
+      domain = lib.mkOption { type = lib.types.str; default = domain; };
       host = lib.mkOption { type = lib.types.str; default = host; };
       port = lib.mkOption { type = lib.types.port; default = port; };
       dataDir = lib.mkOption { type = lib.types.path; default = dataDir; };
