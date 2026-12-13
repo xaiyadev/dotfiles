@@ -29,8 +29,10 @@ in
     users = {
       users.kitchenowl = {
         isSystemUser = true;
+        uid = 8060;
         group = "kitchenowl";
       };
+      groups.kitchenowl.gid = 8060;
     };
 
     age.secrets = {
