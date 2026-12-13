@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   self,
   config,
   ...
@@ -9,7 +10,7 @@ let
     mkService
     mkSecret
     ;
-  inherit (lib) mkIf;
+  inherit (lib) mkIf mkForce;
 
   cfg = config.sylveon.services.pds;
   kanidm = config.sylveon.services.kanidm;
@@ -86,6 +87,12 @@ in
         display_name = "Kanidm";
       };
     };
+
+    # generate the config here so that the test doesnt get angry at us grr
+    # otherwise a secret will be asked from the OIDC login thingy
+    environment.etc."tranquil-pds/config.toml".source = mkForce (
+      (pkgs.formats.toml { }).generate "tranquil-pds.toml" config.services.tranquil-pds.settings
+    );
 
     systemd.services.tranquil-pds = {
       requires = [ "postgresql.target" ];

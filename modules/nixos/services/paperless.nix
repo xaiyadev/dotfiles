@@ -78,6 +78,8 @@ in
         settings = {
           PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
           PAPERLESS_SOCIALACCOUNT_AUTO_SIGNUP = true;
+          PAPERLESS_DISABLE_REGULAR_LOGIN = true;
+          PAPERLESS_REDIRECT_LOGIN_TO_SSO = true;
 
           PAPERLESS_DBENGINE = "postgresql";
           PAPERLESS_DBHOST = "/run/postgresql";

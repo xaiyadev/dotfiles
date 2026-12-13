@@ -31,13 +31,8 @@ w:
           type = "monitor";
           title = "Web pages";
           sites = [
-            (w.site "Immich" (w.url "immich") "si:immich")
             (w.site "Firefly III" (w.url "firefly") "si:fireflyiii")
-            (w.site "Paperless" (w.url "paperless") "si:paperlessngx")
-            (w.site "KitchenOwl" (w.url "kitchenowl") "mdi:silverware-fork-knife")
-            (w.site "Wakatime" (w.url "wakatime") "si:wakatime")
             (w.site "Home Assistant" (w.url "home-assistant") "si:homeassistant")
-            (w.site "Glance" (w.url "glance") "mdi:view-dashboard")
           ];
         }
         # things that are used through other apps

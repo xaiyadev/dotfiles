@@ -46,11 +46,6 @@ in
           external_url = "http://${cfg.domain}";
         };
 
-        http = {
-          server_host = cfg.host;
-          server_port = cfg.port;
-        };
-
         recorder.db_url = "postgresql://@/hass";
 
         auth_oidc = {

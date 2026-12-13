@@ -16,6 +16,7 @@ in
 
   options.sylveon.services.immich = mkService config "immich" { 
     port = 2283; 
+    domain = "photos.xaiya.dev";
     proxy = {
       websockets = true;
       extraConfig = ''
@@ -52,6 +53,8 @@ in
           hashVerificationEnabled = true;
           template = "{{y}}/{{y}}-{{MM}}-{{dd}}/{{filename}}";
         };
+
+        passwordLogin.enabled = false;
 
         oauth = {
           enabled = true;

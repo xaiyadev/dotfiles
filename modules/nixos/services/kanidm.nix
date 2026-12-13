@@ -94,6 +94,10 @@ in
                 mailAddresses = [ "sadieadler213@gmail.com" ];
                 groups = [
                   "immich.access"
+                  "paperless.access"
+                  "kitchenowl.access"
+                  "pds.access"
+                  "wakatime.access"
                   "home-assistant.access"
                 ];
               };
@@ -101,6 +105,7 @@ in
           
             groups = {
               "immich.access" = {};
+              "immich.admins" = {};
               "paperless.access" = {};
               "kitchenowl.access" = {};
               "pds.access" = {};

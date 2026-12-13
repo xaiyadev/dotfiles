@@ -14,30 +14,41 @@ let
 
   cfg = config.sylveon.services.kitchenowl;
   kanidm = config.sylveon.services.kanidm;
+  user = config.users.users.kitchenowl;
 in
 {
 
   options.sylveon.services.kitchenowl = mkService config "kitchenowl" {
     port = 8060;
+    domain = "kitchen.xaiya.dev";
     proxy.websockets = true;
   };
 
   config = mkIf cfg.enable {
+    # generate kitchenowl user
+    users = {
+      users.kitchenowl = {
+        isSystemUser = true;
+        group = "kitchenowl";
+      };
+    };
+
     age.secrets = {
       kitchenowl-jwt = mkSecret {
         file = "kitchenowl-jwt";
         generator.script = "alnum";
+        owner = user.name;
       };
+
+      kanidm-oauth2-kitchenowl.group = user.group;
     };
 
-    # kitchenowl runs on an own docker container; meaning service + name does not match
-    # we gotta change it to identMap because of this
     sylveon.services.postgres.databases = [ "kitchenowl" ];
-    services.postgresql.identMap = "users root kitchenowl";
 
     # kitchenowl container
     virtualisation.oci-containers.containers.kitchenowl = {
-      image = "docker.io/tombursch/kitchenowl:latest";
+      image = "docker.io/tombursch/kitchenowl:v0.9.1";
+      user = "${toString user.uid}:${toString config.users.groups.kitchenowl.gid}";
       ports = [ "${cfg.host}:${toString cfg.port}:8080" ];
 
       environment = {
@@ -47,6 +58,7 @@ in
         OIDC_ISSUER = "https://${kanidm.domain}/oauth2/openid/kitchenowl";
         OIDC_CLIENT_ID = "kitchenowl";
         OIDC_CLIENT_SECRET_FILE = "/run/secrets/oidc-client-secret";
+        DISABLE_USERNAME_PASSWORD_LOGIN = "true";
 
         DB_DRIVER = "postgresql+psycopg";
         DB_HOST = "/run/postgresql";

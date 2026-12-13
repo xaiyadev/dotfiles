@@ -49,7 +49,7 @@ in
 
       extraSetFlags =
         cfg.defaultFlags
-          ++ [ "--ssh" ]
+          ++ [ "--ssh" "--accept-dns=true" ]
           ++ optional cfg.isServer "--advertise-exit-node";
 
     };

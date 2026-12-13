@@ -44,6 +44,17 @@ in
       widgets = [
         {
           type = "monitor";
+          title = "Web pages";
+          sites = [
+            (w.site "Immich" (w.url "immich") "si:immich")
+            (w.site "Paperless" (w.url "paperless") "si:paperlessngx")
+            (w.site "KitchenOwl" (w.url "kitchenowl") "mdi:silverware-fork-knife")
+            (w.site "Wakatime" (w.url "wakatime") "si:wakatime")
+            (w.site "Glance" (w.url "glance") "mdi:view-dashboard")
+          ];
+        }
+        {
+          type = "monitor";
           title = "Services";
           sites = [
             (w.site "PDS" pds "si:bluesky" // { check-url = "${pds}/xrpc/_health"; })

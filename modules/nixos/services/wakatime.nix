@@ -61,6 +61,8 @@ in
           public_url = "https://${cfg.domain}";
         };
 
+        mail.skip_verify_mx_record = true;
+
         db = {
           dialect = "postgres";
           host = "/run/postgresql";
