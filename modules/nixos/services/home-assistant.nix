@@ -33,6 +33,21 @@ in
         pkgs.home-assistant-custom-components.auth_oidc 
       ];
 
+      extraComponents = [
+        # own services
+        "immich"
+        "paperless_ngx"
+        
+        # calendars
+        "workday"
+        "holiday"
+        "caldav"
+
+        # etc.
+        "systemmonitor"
+        # "fritz" -- dont have access to it
+      ];
+
       config = {
 
         default_config = { };

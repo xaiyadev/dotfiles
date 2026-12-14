@@ -50,6 +50,7 @@ in
             (w.site "Paperless" (w.url "paperless") "si:paperlessngx")
             (w.site "KitchenOwl" (w.url "kitchenowl") "mdi:silverware-fork-knife")
             (w.site "Wakatime" (w.url "wakatime") "si:wakatime")
+            (w.site "openNutrition" (w.url "opennutrition") "mdi:food-apple")
             (w.site "Glance" (w.url "glance") "mdi:view-dashboard")
           ];
         }

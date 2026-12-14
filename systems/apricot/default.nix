@@ -38,6 +38,11 @@
         proxy.enable = true;
       };
 
+      opennutrition = {
+        enable = true;
+        proxy.enable = true;
+      };
+
       firefly.enable = true;
 
       webdav.enable = true;

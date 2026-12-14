@@ -9,6 +9,7 @@
     ./home-assistant.nix
     ./immich.nix
     ./kitchenowl.nix
+    ./opennutrition.nix
     ./paperless.nix
     ./pds.nix
     ./radicale.nix
