@@ -29,14 +29,28 @@ in
       # python3 packages as a function here
       extraPackages = ps: [ ps.psycopg2 ];
 
-      customComponents = [ 
-        pkgs.home-assistant-custom-components.auth_oidc 
-      ];
+      customComponents = 
+        with pkgs.home-assistant-custom-components; 
+        [ 
+          auth_oidc 
+        ];
+
+      customLovelaceModules = 
+        with pkgs.home-assistant-custom-lovelace-modules; 
+        [
+          apexcharts-card
+        ];
 
       extraComponents = [
         # own services
         "immich"
         "paperless_ngx"
+        "tailscale"
+
+        "playstation_network"
+        "mqtt"
+        "alexa_devices"
+        "webostv" # LG TVs
         
         # calendars
         "workday"
@@ -45,12 +59,18 @@ in
 
         # etc.
         "systemmonitor"
+        "music_assistant"
+        "met" # weather
+        "proximity"
+
+        "command_line"
         # "fritz" -- dont have access to it
       ];
 
       config = {
-
         default_config = { };
+
+        "automation ui" = "!include automations.yaml";
 
         homeassistant = {
           name = "Home";
@@ -80,6 +100,11 @@ in
         };
       };
     };
+
+    # create base-files for specific modules
+    systemd.tmpfiles.rules = [
+      "f ${cfg.dataDir}/automations.yaml 0644 hass hass"
+    ];
 
     systemd.services.home-assistant = {
       requires = [ "postgresql.target" ];
