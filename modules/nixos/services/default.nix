@@ -15,5 +15,6 @@
     ./radicale.nix
     ./wakatime.nix
     ./webdav.nix
+    ./droposs.nix
   ];
 }

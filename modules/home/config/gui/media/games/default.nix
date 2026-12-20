@@ -12,6 +12,7 @@ in
     ./minecraft.nix
     ./steam.nix
     ./deadlock.nix
+    ./drop.nix
   ];
 
   options.sylveon.programs.game-clients = mkOption {
@@ -21,6 +22,7 @@ in
         "minecraft"
         "steam"
         "deadlock"
+        "drop"
       ])
     );
     default = null;

@@ -13,9 +13,9 @@ let
 in
 {
 
-  options.sylveon.services.webdav = mkService config "webdav" {
+  options.sylveon.services.webdav = mkService config "webdav" rec {
     port = 6065;
-    domain = "apricot:6065";
+    domain = "apricot:${toString port}";
   };
 
   config = mkIf cfg.enable {

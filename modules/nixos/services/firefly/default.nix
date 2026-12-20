@@ -18,9 +18,9 @@ in
   # import german banks information
   imports = [ ./fints.nix ];
 
-  options.sylveon.services.firefly = mkService config "firefly" { 
+  options.sylveon.services.firefly = mkService config "firefly" rec { 
     port = 8050; 
-    domain = "apricot:8050";
+    domain = "apricot:${toString port}";
     dataDir = "/mnt/storage/services/firefly-iii";
   };
 

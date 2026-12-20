@@ -43,15 +43,18 @@
         proxy.enable = true;
       };
 
-      firefly.enable = true;
-
-      webdav.enable = true;
-      radicale.enable = true;
-      home-assistant.enable = true;
       glance = {
         enable = true;
         proxy.enable = true;
       };
+
+      firefly.enable = true;
+      home-assistant.enable = true;
+      droposs.enable = true;
+
+      webdav.enable = true;
+      radicale.enable = true;
+
     };
   };
 

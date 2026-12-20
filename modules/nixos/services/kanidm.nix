@@ -22,6 +22,12 @@ let
 
   certDir = config.security.acme.certs.${cfg.domain}.directory;
   certs = config.security.acme.certs.${cfg.domain};
+
+  # fetch the icon (homarr-labs has most icons that we would need + other different once)
+  mkIcon = name: hash: pkgs.fetchurl {
+    url = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@d4b500dc40a8e1043b1581cabb7208892cf35472/svg/${name}.svg";
+    inherit hash;
+  };
 in
 {
   options.sylveon.services.kanidm = mkService config "sso" { port = 8443; };
@@ -29,7 +35,7 @@ in
   config = mkMerge [
     (let
       # generate secrets based on the given services
-      services = [ "immich" "paperless" "kitchenowl" "pds" "wakatime" ];
+      services = [ "immich" "paperless" "kitchenowl" "pds" "wakatime" "droposs" ];
       mkClientSecret = name: nameValuePair "kanidm-oauth2-${name}" (
         mkIf (cfg.enable || cfg'.${name}.enable) (mkSecret {
           file = "kanidm-oauth2-${name}";
@@ -85,6 +91,8 @@ in
                   "wakatime.access"
                   "home-assistant.access"
                   "home-assistant.admins"
+                  "droposs.access"
+                  "droposs.admins"
                 ];
               };
           
@@ -99,6 +107,7 @@ in
                   "pds.access"
                   "wakatime.access"
                   "home-assistant.access"
+                  "droposs.access"
                 ];
               };
             };
@@ -112,15 +121,14 @@ in
               "wakatime.access" = {};
               "home-assistant.access" = {};
               "home-assistant.admins" = {};
+              "droposs.access" = {};
+              "droposs.admins" = {};
             };
           
             systems.oauth2 = {
               immich = {
                 displayName = "Immich";
-                imageFile = pkgs.fetchurl {
-                  url = "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons@d4b500dc40a8e1043b1581cabb7208892cf35472/svg/immich.svg";
-                  hash = "sha256-pdSkOJnmP/x+lyRgNPf2PN/cQQqoA8VxPVRSkGAcTYk=";
-                };
+                imageFile = mkIcon "immich" "sha256-pdSkOJnmP/x+lyRgNPf2PN/cQQqoA8VxPVRSkGAcTYk=";
           
                 originUrl = [
                   "https://${cfg'.immich.domain}/auth/login"
@@ -148,6 +156,7 @@ in
       
               paperless = {
                 displayName = "Paperless";
+                imageFile = mkIcon "paperless-ngx" "sha256-rD9pCxUb3xTha+vqUnIReLN/9hmGYKEljslEXq+yuNA=";
       
                 originUrl = "https://${cfg'.paperless.domain}/accounts/oidc/kanidm/login/callback/";
                 originLanding = "https://${cfg'.paperless.domain}/";
@@ -163,6 +172,7 @@ in
       
               kitchenowl = {
                 displayName = "KitchenOwl";
+                imageFile = mkIcon "kitchenowl" "sha256-IFPaCbapRKKoinW7A8RNxxhuN7mKc0vLpXiQgPcKpJY=";
       
                 originUrl = [
                   "https://${cfg'.kitchenowl.domain}/signin/redirect"
@@ -182,6 +192,7 @@ in
       
               pds = {
                 displayName = "PDS";
+                imageFile = mkIcon "bluesky" "sha256-DPra4pKDoB0gI/GhP9nad5NZIcYYXU7vD1KqLQFHoU0=";
       
                 originUrl = "https://${cfg'.pds.domain}/oauth/sso/callback";
                 originLanding = "https://${cfg'.pds.domain}/";
@@ -197,6 +208,7 @@ in
 
               wakatime = {
                 displayName = "Wakatime";
+                imageFile = mkIcon "wakapi" "sha256-QMAB0lrV/PaN3jERZPeB3Dequ8XWwq+qsMooEp/WlqY=";
 
                 originUrl = "https://${cfg'.wakatime.domain}/oidc/kanidm/callback";
                 originLanding = "https://${cfg'.wakatime.domain}/";
@@ -211,8 +223,27 @@ in
                 ];
               };
 
+              droposs = {
+                displayName = "Drop";
+                imageFile = mkIcon "drop" "sha256-SpinrT4GFwROqsZEzYbmcynBHtUvotdlp51yMVlZl50=";
+
+                originUrl = "http://${cfg'.droposs.domain}/api/v1/auth/oidc/callback";
+                originLanding = "http://${cfg'.droposs.domain}/";
+                basicSecretFile = config.age.secrets.kanidm-oauth2-droposs.path;
+                preferShortUsername = true;
+                allowInsecureClientDisablePkce = true;
+
+                scopeMaps."droposs.access" = [
+                  "openid"
+                  "email"
+                  "profile"
+                  "groups_name"
+                ];
+              };
+
               home-assistant = {
                 displayName = "Home Assistant";
+                imageFile = mkIcon "home-assistant" "sha256-FGs2a4wJUCdCAlxLyk4Cno5KGyd9uDfVmiO5OUDr4OA=";
 
                 originUrl = "http://${cfg'.home-assistant.domain}/auth/oidc/callback";
                 originLanding = "http://${cfg'.home-assistant.domain}/";

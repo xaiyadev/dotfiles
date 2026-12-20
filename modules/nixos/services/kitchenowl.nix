@@ -47,6 +47,10 @@ in
 
     sylveon.services.postgres.databases = [ "kitchenowl" ];
 
+    systemd.tmpfiles.rules = [
+      "d ${cfg.dataDir} 0755 ${user.name} ${user.group} -"
+    ];
+
     # kitchenowl container
     virtualisation.oci-containers.containers.kitchenowl = {
       image = "docker.io/tombursch/kitchenowl:v0.9.1";

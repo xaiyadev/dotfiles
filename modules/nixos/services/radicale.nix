@@ -13,9 +13,9 @@ let
 in
 {
 
-  options.sylveon.services.radicale = mkService config "radicale" {
+  options.sylveon.services.radicale = mkService config "radicale" rec {
     port = 5232;
-    domain = "apricot:5232";
+    domain = "apricot:${toString port}";
   };
 
   config = mkIf cfg.enable {

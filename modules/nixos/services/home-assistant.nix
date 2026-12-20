@@ -14,9 +14,9 @@ let
 in
 {
 
-  options.sylveon.services.home-assistant = mkService config "home-assistant" {
+  options.sylveon.services.home-assistant = mkService config "home-assistant" rec {
     port = 8123;
-    domain = "apricot:8123";
+    domain = "apricot:${toString port}";
   };
 
   config = mkIf cfg.enable {
@@ -103,6 +103,7 @@ in
 
     # create base-files for specific modules
     systemd.tmpfiles.rules = [
+      "d ${cfg.dataDir} 0700 hass hass -"
       "f ${cfg.dataDir}/automations.yaml 0644 hass hass"
     ];
 

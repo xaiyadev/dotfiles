@@ -33,6 +33,7 @@ in
           "bottles"
           "minecraft" 
           "deadlock"
+          "drop"
         ];
       })
     ];

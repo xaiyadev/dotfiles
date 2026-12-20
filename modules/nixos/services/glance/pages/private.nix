@@ -33,6 +33,7 @@ w:
           sites = [
             (w.site "Firefly III" (w.url "firefly") "si:fireflyiii")
             (w.site "Home Assistant" (w.url "home-assistant") "si:homeassistant")
+            (w.site "Drop" (w.url "droposs") "mdi:gamepad-variant")
           ];
         }
         # things that are used through other apps
