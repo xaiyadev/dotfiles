@@ -51,6 +51,7 @@ in
             (w.site "KitchenOwl" (w.url "kitchenowl") "mdi:silverware-fork-knife")
             (w.site "Wakatime" (w.url "wakatime") "si:wakatime")
             (w.site "openNutrition" (w.url "opennutrition") "mdi:food-apple")
+            (w.site "Yamtrack" (w.url "yamtrack") "mdi:playlist-check")
             (w.site "Glance" (w.url "glance") "mdi:view-dashboard")
           ];
         }

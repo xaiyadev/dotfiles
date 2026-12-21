@@ -28,13 +28,15 @@ in
       })
 
       (mkIf profiles.gaming.enable {
-        programs.game-clients = [ 
-          "steam" 
-          "bottles"
-          "minecraft" 
-          "deadlock"
-          "drop"
-        ];
+        programs = {
+          games.clients = [
+            "steam"
+            "bottles"
+            "minecraft"
+            "deadlock"
+            "drop"
+          ];
+        };
       })
     ];
 }

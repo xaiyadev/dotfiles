@@ -35,7 +35,7 @@ in
   config = mkMerge [
     (let
       # generate secrets based on the given services
-      services = [ "immich" "paperless" "kitchenowl" "pds" "wakatime" "droposs" ];
+      services = [ "immich" "paperless" "kitchenowl" "pds" "wakatime" "droposs" "yamtrack" ];
       mkClientSecret = name: nameValuePair "kanidm-oauth2-${name}" (
         mkIf (cfg.enable || cfg'.${name}.enable) (mkSecret {
           file = "kanidm-oauth2-${name}";
@@ -93,9 +93,10 @@ in
                   "home-assistant.admins"
                   "droposs.access"
                   "droposs.admins"
+                  "yamtrack.access"
                 ];
               };
-          
+
               sadie = {
                 displayName = "sadie";
                 legalName = "sadie";
@@ -123,6 +124,7 @@ in
               "home-assistant.admins" = {};
               "droposs.access" = {};
               "droposs.admins" = {};
+              "yamtrack.access" = {};
             };
           
             systems.oauth2 = {
@@ -238,6 +240,22 @@ in
                   "email"
                   "profile"
                   "groups_name"
+                ];
+              };
+
+              yamtrack = {
+                displayName = "Yamtrack";
+                imageFile = mkIcon "yamtrack" "sha256-KAJhehkg1lrSlcjuH3cV6NkHHDtU8Qi1T65+AtxRgSI=";
+
+                originUrl = "https://${cfg'.yamtrack.domain}/accounts/oidc/kanidm/login/callback/";
+                originLanding = "https://${cfg'.yamtrack.domain}/";
+                basicSecretFile = config.age.secrets.kanidm-oauth2-yamtrack.path;
+                preferShortUsername = true;
+
+                scopeMaps."yamtrack.access" = [
+                  "openid"
+                  "email"
+                  "profile"
                 ];
               };
 

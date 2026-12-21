@@ -554,11 +554,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797798036,
-        "narHash": "sha256-baennEMTMD3no9GmiUqbbpJG5pq0kDjKqSCkN3i8eBE=",
+        "lastModified": 1797825162,
+        "narHash": "sha256-239SwKj4k4ThqWiTq05Fx6eoKrpFCfyKWBAQmXTmaEQ=",
         "owner": "xaiyadev",
         "repo": "nix-pkgs",
-        "rev": "12f661f030cab5dd9c3e88ede35cab52cbe63f6f",
+        "rev": "208e97418efda3f32d742107034d358df53ddcf6",
         "type": "github"
       },
       "original": {

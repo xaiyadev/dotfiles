@@ -13,9 +13,10 @@ in
     ./steam.nix
     ./deadlock.nix
     ./drop.nix
+    ./opensave.nix
   ];
 
-  options.sylveon.programs.game-clients = mkOption {
+  options.sylveon.programs.games.clients = mkOption {
     type = nullOr (
       listOf (enum [
         "bottles"

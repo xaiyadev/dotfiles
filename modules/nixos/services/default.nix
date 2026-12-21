@@ -16,5 +16,6 @@
     ./wakatime.nix
     ./webdav.nix
     ./droposs.nix
+    ./yamtrack.nix
   ];
 }

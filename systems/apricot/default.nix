@@ -48,6 +48,11 @@
         proxy.enable = true;
       };
 
+      yamtrack = {
+        enable = true;
+        proxy.enable = true;
+      };
+
       firefly.enable = true;
       home-assistant.enable = true;
       droposs.enable = true;

@@ -20,7 +20,12 @@ in
 
   config = mkIf cfg.enable {
     systemd.tmpfiles.rules = [
+      # default direcotry
       "d ${cfg.dataDir} 0750 ${webdav.user} ${webdav.group} -"
+
+      # opensaves needed directory
+      "d ${cfg.dataDir}/games 0750 ${webdav.user} ${webdav.group} -"
+      "d ${cfg.dataDir}/games/saves 0750 ${webdav.user} ${webdav.group} -"
     ];
 
     services.webdav = {
