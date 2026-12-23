@@ -50,7 +50,7 @@ in
             (w.site "Paperless" (w.url "paperless") "si:paperlessngx")
             (w.site "KitchenOwl" (w.url "kitchenowl") "mdi:silverware-fork-knife")
             (w.site "Wakatime" (w.url "wakatime") "si:wakatime")
-            (w.site "openNutrition" (w.url "opennutrition") "mdi:food-apple")
+            (w.site "HealthLog" (w.url "healthlog") "mdi:heart-pulse")
             (w.site "Yamtrack" (w.url "yamtrack") "mdi:playlist-check")
             (w.site "Glance" (w.url "glance") "mdi:view-dashboard")
           ];

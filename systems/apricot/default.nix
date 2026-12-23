@@ -38,7 +38,7 @@
         proxy.enable = true;
       };
 
-      opennutrition = {
+      healthlog = {
         enable = true;
         proxy.enable = true;
       };

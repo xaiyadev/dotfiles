@@ -35,7 +35,7 @@ in
   config = mkMerge [
     (let
       # generate secrets based on the given services
-      services = [ "immich" "paperless" "kitchenowl" "pds" "wakatime" "droposs" "yamtrack" ];
+      services = [ "immich" "paperless" "kitchenowl" "pds" "wakatime" "droposs" "yamtrack" "healthlog" ];
       mkClientSecret = name: nameValuePair "kanidm-oauth2-${name}" (
         mkIf (cfg.enable || cfg'.${name}.enable) (mkSecret {
           file = "kanidm-oauth2-${name}";
@@ -94,6 +94,7 @@ in
                   "droposs.access"
                   "droposs.admins"
                   "yamtrack.access"
+                  "healthlog.access"
                 ];
               };
 
@@ -125,6 +126,7 @@ in
               "droposs.access" = {};
               "droposs.admins" = {};
               "yamtrack.access" = {};
+              "healthlog.access" = {};
             };
           
             systems.oauth2 = {
@@ -253,6 +255,22 @@ in
                 preferShortUsername = true;
 
                 scopeMaps."yamtrack.access" = [
+                  "openid"
+                  "email"
+                  "profile"
+                ];
+              };
+
+              healthlog = {
+                displayName = "HealthLog";
+                imageFile = mkIcon "healthlog" "sha256-ufVqYQkHbu4a6esYkPWsCtpX5s8IRdrp/P3k/6e/azw=";
+
+                originUrl = "https://${cfg'.healthlog.domain}/api/auth/oidc/callback";
+                originLanding = "https://${cfg'.healthlog.domain}/";
+                basicSecretFile = config.age.secrets.kanidm-oauth2-healthlog.path;
+                preferShortUsername = true;
+
+                scopeMaps."healthlog.access" = [
                   "openid"
                   "email"
                   "profile"

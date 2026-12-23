@@ -8,8 +8,8 @@
     ./glance
     ./home-assistant.nix
     ./immich.nix
+    ./healthlog.nix
     ./kitchenowl.nix
-    ./opennutrition.nix
     ./paperless.nix
     ./pds.nix
     ./radicale.nix
