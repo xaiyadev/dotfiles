@@ -33,6 +33,7 @@ in
         with pkgs.home-assistant-custom-components; 
         [ 
           auth_oidc 
+          xiaomi_home
         ];
 
       customLovelaceModules = 
@@ -47,6 +48,13 @@ in
         "paperless_ngx"
         "tailscale"
 
+        # Required for matter over thread with the ZBT-2
+        "homeassistant_connect_zbt2"
+        "matter"
+        "otbr"
+        "thread"
+
+        # devices
         "playstation_network"
         "mqtt"
         "alexa_devices"
@@ -100,6 +108,27 @@ in
         };
       };
     };
+
+    # add zbt-2 support
+    services.openthread-border-router = {
+      enable = true;
+      backboneInterfaces = [ "eno1" ];
+
+      ## change depending on your device
+      radio = {
+        device = "/dev/serial/by-id/usb-Nabu_Casa_ZBT-2_689DD2C26308-if00";  
+        baudRate = 460800;
+      };
+    };
+
+    # open ports for zbt-2 devices
+    networking.firewall = {
+      allowedUDPPorts = [ 5353 ];
+      trustedInterfaces = [ "wpan0" ];
+    };
+
+    # create matter server for comunication with matter devices
+    services.matterjs-server.enable = true;
 
     # create base-files for specific modules
     systemd.tmpfiles.rules = [
