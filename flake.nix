@@ -44,6 +44,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # nixos deployment service
+    comin = {
+      type = "github";
+      owner = "nlewo";
+      repo = "comin";
+
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # vicinae extensions
     vicinae-extensions = {
       type = "github";
