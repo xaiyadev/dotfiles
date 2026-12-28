@@ -32,8 +32,25 @@ in
       customComponents = 
         with pkgs.home-assistant-custom-components; 
         [ 
+          # login
           auth_oidc 
+
+          # devices
           xiaomi_home
+          (pkgs.buildHomeAssistantComponent rec {
+            owner = "mx5gr";
+            domain = "hp_ilo";
+            version = "2026.3.2";
+            
+            src = pkgs.fetchFromGitHub {
+              inherit owner;
+              repo = "ha-hp_ilo-revamped";
+              tag = version;
+              hash = "sha256-C9II5Pkuoy+qedVXd/weNzIkC4VTIoLHetSOH6S0zw0=";
+            };
+            
+            dependencies = [ pkgs.home-assistant.python3Packages.python-hpilo ];
+          })
         ];
 
       customLovelaceModules = 
