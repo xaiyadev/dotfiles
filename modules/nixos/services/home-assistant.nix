@@ -55,15 +55,12 @@ in
 
       customLovelaceModules = 
         with pkgs.home-assistant-custom-lovelace-modules; 
-        [
-          apexcharts-card
-        ];
+        [ ];
 
       extraComponents = [
         # own services
         "immich"
         "paperless_ngx"
-        "tailscale"
 
         # Required for matter over thread with the ZBT-2
         "homeassistant_connect_zbt2"
@@ -72,8 +69,6 @@ in
         "thread"
 
         # devices
-        "playstation_network"
-        "mqtt"
         "alexa_devices"
         "webostv" # LG TVs
         
@@ -83,12 +78,10 @@ in
         "caldav"
 
         # etc.
-        "systemmonitor"
         "music_assistant"
         "met" # weather
         "proximity"
 
-        "command_line"
         # "fritz" -- dont have access to it
       ];
 
