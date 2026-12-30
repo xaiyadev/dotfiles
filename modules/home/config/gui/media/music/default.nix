@@ -9,7 +9,6 @@ in
 {
   imports = [
     # -- clients
-    ./spotify.nix
     ./tidal.nix
     ./youtube-music.nix
 
@@ -20,13 +19,12 @@ in
   options.sylveon.programs.music-players = mkOption {
     type = nullOr (
       listOf (enum [
-        "spotify"
         "tidal"
         "youtube-music"
       ])
     );
     default = null;
-    example = [ "spotify" ];
+    example = [ "tidal" ];
     description = ''
       Which music players the user should have installed.
     '';

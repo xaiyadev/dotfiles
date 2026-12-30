@@ -41,7 +41,7 @@ in
             (getExe pkgs.tuigreet)
             "--time"
             "--asterisks"
-            "--sessions '${sessionPath}'" # TODO: add option for sway to run with unsupported gpus
+            "--sessions '${sessionPath}'"
           ];
         };
       };

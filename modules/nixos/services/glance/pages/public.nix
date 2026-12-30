@@ -23,20 +23,6 @@ in
             }
           ];
         }
-        {
-          type = "rss";
-          title = "News";
-          cache = "1h";
-          limit = 15;
-          collapse-after = 5;
-          feeds = [
-            {
-              #  TODO: add more, standalone rss feed manager?
-              title = "isabel";
-              url = "https://isabelroses.com/feed.xml";
-            }
-          ];
-        }
       ];
     }
     {

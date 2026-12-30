@@ -74,7 +74,6 @@ in
         ClientAliveCountMax = 5;
         ClientAliveInterval = 60;
 
-        #  TODO: add versioning
         Banner = toString (pkgs.writeText "ssh_banner" ''
           Connected to ${config.system.name} @ Sylveon Network
         '');

@@ -7,7 +7,6 @@ in
 {
   imports = [
     ./loader.nix # Boot loader to use
-    ./loginManager.nix # TODO: move
   ];
 
   options.sylveon.boot = {

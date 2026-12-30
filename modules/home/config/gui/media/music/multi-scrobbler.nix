@@ -1,9 +1,26 @@
 { lib, pkgs, config, osConfig, ... }:
 let
-  cfg = config.sylveon.programs;
+  inherit (lib) 
+    mkOption 
+    mkIf
+   ;
+
+  inherit (lib.types) bool;
+
+  inherit (config.sylveon.programs) music-players;
+  cfg = config.sylveon.programs.multi-scrobbler;
 in {
+
+  options.sylveon.programs.multi-scrobbler.enable = mkOption {
+    type = bool;
+    default = (music-players != null && builtins.elem "tidal" music-players);
+    description = ''
+      Enable multi-scrobbler (used for scrobbeling from SONE to tela.fm; could be extended for me if needed)
+    '';
+  };
+
   # if sone is installed also install the scrobbler (maybe someday multi-functional?)
-  config = lib.mkIf (cfg.music-players != null && builtins.elem "tidal" cfg.music-players) {
+  config = mkIf cfg.enable {
     systemd.user.services.multi-scrobbler = {
 
       Unit = {
@@ -23,9 +40,9 @@ in {
           "MPRIS_TRANSFORMS=native,musicbrainz" # split artists, then look the play up on MusicBrainz
           "MB_PRESETS=default,native,sensible,fields" #  prefer official album releases
 
-          # if both users are logged in it could give out an error
-          #  TODO: if possible; do this with other users too? More global solution
-          "PORT=${if config.home.username == "xaiya" then "9078" else "9079"}"
+          # the port is the users given uid
+          # could be annoying if any other tool did it like that but oh well
+          "PORT=1%U"
 
           "CONFIG_DIR=%S/multi-scrobbler"
         ];

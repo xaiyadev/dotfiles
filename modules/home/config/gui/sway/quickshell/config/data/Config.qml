@@ -5,7 +5,7 @@ import QtQuick
 
 Singleton {
     // music players that win over every other player in the media panel
-    readonly property list<string> musicPlayers: ["sone", "tidal", "spotify"]
+    readonly property list<string> musicPlayers: ["sone", "tidal"]
 
     // tray items that should be hidden
     readonly property list<string> hiddenTrayItems: [

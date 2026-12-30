@@ -40,7 +40,7 @@ Singleton {
     function setWifiEnabled(enabled: bool): void { QsNet.Networking.wifiEnabled = enabled; }
 
     // connect and disconnect from connections
-    // if password needed send prompt  TODO: implement prompt
+    // if password needed send prompt 
     function toggleConnection(network): void {
         if (network.connected) network.disconnect();
         else if (network.known || !isSecured(network)) network.connect();
