@@ -12,7 +12,7 @@ in
 
   options.sylveon.boot = {
     raid.enable = mkEnableOption "Whether or not raid paritions should be enabled or not";
-    tmpOnTmpfs = mkEnableOption "/tml living on tmpfs. false menas it will be cleared each reboot" // {
+    tmpOnTmpfs = mkEnableOption "/tmp living on tmpfs. false menas it will be cleared each reboot" // {
       default = true;
     };
   };
@@ -32,6 +32,12 @@ in
     };
 
     initrd = {
+      kernelModules = [
+        # set the linux clock from the chip 
+        # fixes time beeing ahead for 1-2 hours if previously on windows
+        "rtc_cmos" 
+      ];
+
       availableKernelModules = [
         "nvme"
         "xhci_pci"
