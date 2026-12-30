@@ -1,7 +1,6 @@
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
@@ -9,6 +8,7 @@ let
   inherit (lib)
     genAttrs
     mkEnableOption
+    mkIf
     ;
 
   cfg = config.sylveon.programs.librewolf;
@@ -17,103 +17,164 @@ in
 
   options.sylveon.programs.librewolf.enable = mkEnableOption "enable web-browser based on firefox";
 
-  config = {
+  config = mkIf cfg.enable {
     programs.librewolf = {
-      inherit (cfg) enable;
-
-      languagePacks = [
-        "en-GB"
-        "de"
-      ];
+      enable = true;
 
       settings = {
         "browser.fullscreen.autohide" = false;
 
         "webgl.disabled" = false;
-        "privacy.fingerprintingProtection" = false;
         "browser.translations.enable" = false;
+
+        # Enable fingerprint but not for these specific overrides (mostly style and clock)
+        "privacy.resistFingerprinting" = false;
+        "privacy.fingerprintingProtection" = true;
+        "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme,-JSDateTimeUTC";
 
         "media.ffmpeg.vaapi.enabled" = true;
         "media.rdd-ffmpeg.enabled" = true;
 
         "extensions.abuseReport.enabled" = false;
-        "extensions.formautofill.creditCards.enabled" = false;
         "browser.contentblocking.report.lockwise.enabled" = false;
 
         "identity.fxaccounts.enabled" = false;
         "identity.fxaccounts.toolbar.enabled" = false;
         "identity.fxaccounts.pairing.enabled" = false;
         "identity.fxaccounts.commands.enabled" = false;
-        "privacy.clearOnShutdown.history" = true;
-
-        "privacy.clearOnShutdown.cookies" = false;
-        "network.cookie.lifetimePolicy" = 0;
-
-        # disable notifications
-        "dom.push.enabled" = false;
-        "dom.push.connection.enabled" = false;
-        "dom.battery.enabled" = false;
       };
 
       policies = {
+        # disable annoying tools
         DisplayBookmarksToolbar = "never";
         DisableFirefoxAccounts = true;
         DisableFeedbackCommands = true;
+        
+        # Clear history
+        SanitizeOnShutdown = {
+          Cache = true;
+          Cookies = true;
+          History = true;
 
+          Exceptions = [
+            "https://xaiya.dev"
+            "http://apricot"
+              
+            "https://google.com"
+            "https://youtube.com"
+            "https://github.com"
+
+            "https://witchsky.app"
+            "https://teal.fm"
+            "https://tangled.org"
+
+            "https://discord.com"
+            "https://proton.me"
+
+            "https://tailscale.com"
+          ];
+        };
+
+        # Allow our self-hosted http pages
+        HttpAllowlist = [
+          "http://apricot:8050" # Firefly
+          "http://apricot:8080" # Drop
+          "http://apricot:8123" # Home Assistant
+        ];
+
+        # Install extensions
         ExtensionSettings =
           genAttrs
             [
               "uBlock0@raymondhill.net"
               "sponsorBlocker@ajay.app"
+              "{762f9885-5a13-4abd-9c77-433dcd38b8fd}" # Return YouTube Dislike
+
               "FirefoxColor@mozilla.com"
-              "firefox-enpass@enpass.io"
               "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}" # Stylus
-              "{446900e4-71c2-419f-a6a7-df9c091e268b}" # Bitwarden
+
+              "keepassxc-browser@keepassxc.org"
             ]
             (ext: {
               installation_mode = "force_installed";
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/${ext}/latest.xpi";
-            });
+            }) // { "*".installation_mode = "blocked"; };
+
+        # Configure extensions (global)
+        "3rdparty".Extensions."uBlock0@raymondhill.net".toOverwrite.filterLists = [
+          "user-filters"
+          
+          # LibreWolf defaults
+          "ublock-filters"
+          "ublock-badware"
+          "ublock-privacy"
+          "ublock-unbreak"
+          "ublock-quick-fixes"
+          "easylist"
+          "easyprivacy"
+          "adguard-spyware-url"
+          "urlhaus-1"
+          "curben-phishing"
+          "plowe-0"
+          "LegitimateURLShortener"
+          
+          # Germany
+          "DEU-0"
+          
+          # cookie notices
+          "fanboy-cookiemonster"
+          "ublock-cookies-easylist"
+        ];
       };
 
       profiles.default = {
         extensions = {
           force = true; # Needed for catppuccin
-
-          settings = {
-            # stylus themes need to be manually imported from now
-            # please create and import a new style file from here: https://catppuccin-userstyles-customizer.uncenter.dev/
-            "{7a7a4a92-a2a0-41d1-9fd7-1e92480d612d}".settings = {
-              dbInChromeStorage = true; # required for Stylus
-            };
-          };
+          
+          # if using Stylus:
+          # stylus themes need to be manually imported from now
+          # please create and import a new style file from here: https://catppuccin-userstyles-customizer.uncenter.dev/
         };
 
-        settings = {
-          # Default page should be my homepage
-          "browser.startup.homepage" = "https://xaiya.dev";
-        };
 
         search = {
           force = true;
-          default = "kagi";
 
-          engines = {
-            MyNixOS = {
-              name = "MyNixOS";
-              urls = [ { template = "https://mynixos.com/search?q={searchTerms}"; } ];
+          default = "Degoog";
+          privateDefault = "Degoog";
 
-              icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg";
-              definedAliases = [ "@n" ];
+          engines = 
+          let
+            mkEngine = name: alias: template: icon: {
+              inherit name;
+              inherit icon; 
+
+              urls = [ { inherit template; } ];
+              definedAliases = [ alias ];
             };
+          in
+          {
+            # nixos searches
+            NixEE = mkEngine 
+              "NixEE" "@n" 
+              "https://search.nix.ee/?query={searchTerms}" 
+              "https://search.nix.ee/favicon.ico";
 
-            kagi = {
-              name = "Kagi";
-              urls = [ { template = "https://kagi.com/search?q={searchTerms}"; } ];
-            };
+            Noogle = mkEngine
+              "Noogle" "@no"
+              "https://noogle.dev/q/?term={searchTerms}"
+              "https://noogle.dev/favicon.ico";
 
-            google.metaData.alias = "@g";
-            bing.metaData.hidden = true;
+            # search engines
+            Kagi = mkEngine
+              "Kagi" "@k"
+              "https://kagi.com/search?q={searchTerms}"
+              "https://kagi.com/favicon-32x32.png";
+
+          Degoog = mkEngine 
+              "Degoog" "@d" 
+              "https://degoog.org/search?q={searchTerms}" 
+              "https://degoog.org/public/favicon/favicon.ico";
           };
         };
       };

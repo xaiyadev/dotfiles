@@ -1,6 +1,6 @@
 {
   imports = [
-    ./chromium.nix
+    ./librewolf.nix
     ./extraPackages.nix
   ];
 }

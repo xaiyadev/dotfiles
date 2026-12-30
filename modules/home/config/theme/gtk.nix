@@ -12,6 +12,7 @@ in
 {
   gtk = mkIf prof.graphical.enable {
     enable = true;
+    colorScheme = "dark";
 
     theme = {
       name = "catppuccin-${config.catppuccin.flavor}-${config.catppuccin.accent}-standard";
@@ -23,20 +24,12 @@ in
     };
 
     gtk3.extraConfig = {
-      gtk-application-prefer-dark-theme = true;
-
       # stop annoying sounds
       gtk-enable-event-sounds = 0;
       gtk-enable-input-feedback-sounds = 0;
       gtk-error-bell = 0;
     };
 
-    gtk4 = {
-      inherit (config.gtk) theme;
-
-      extraConfig = {
-        gtk-application-prefer-dark-theme = true;
-      };
-    };
+    gtk4 = { inherit (config.gtk) theme; };
   };
 }

@@ -7,7 +7,6 @@ in
 {
 
   imports = [
-    ./config
     ./extraPackages.nix
   ];
 
@@ -16,7 +15,7 @@ in
     [
       (mkIf profiles.graphical.enable {
         programs = {
-          chromium.enable = true;
+          librewolf.enable = true;
           discord.enable = true;
         
           obsidian.enable = true;

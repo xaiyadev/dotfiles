@@ -170,13 +170,8 @@ in
           # Background Services
           { command = getExe pkgs.sway-audio-idle-inhibit; }
           { command = "${getExe config.programs.vicinae.package} server"; }
+          { command = "${getExe config.programs.keepassxc.package} --minimized"; }
 
-          # set power-profile based on user
-          {
-            command = "tuned-adm profile ${ 
-              if config.home.username == "xaiya" then "fw-performance" else "fw-quiet" 
-            }";
-          }
         ];
 
         keybindings = mkOptionDefault {

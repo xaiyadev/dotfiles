@@ -8,7 +8,7 @@
 
   sylveon = {
     programs = {
-      chromium.enable = true;
+      librewolf.enable = true;
       discord.enable = true;
 
       obsidian.enable = true;

@@ -11,7 +11,7 @@ in
 {
 
   options.sylveon.programs.keepassxc.enable =
-    mkEnableOption "Whether or not to install";
+    mkEnableOption "Whether or not to install keepass";
 
   config = mkIf cfg.enable {
     programs.keepassxc.enable = true;
