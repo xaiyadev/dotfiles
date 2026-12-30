@@ -23,6 +23,9 @@ in
       inherit (pkgs) yubikey-manager yubioath-flutter;
     };
 
+    # let gpg share the yubikey with other apps
+    environment.etc."gnupg/scdaemon.conf".text = "disable-ccid\n";
+
     # security.pam.services.swaylock.text = "auth include login"; TODO
   };
 }
