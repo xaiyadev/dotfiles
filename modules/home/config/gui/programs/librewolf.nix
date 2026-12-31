@@ -24,6 +24,8 @@ in
       settings = {
         "browser.fullscreen.autohide" = false;
 
+        "browser.sessionstore.resume_from_crash" = false;
+
         "webgl.disabled" = false;
         "browser.translations.enable" = false;
 
@@ -140,8 +142,8 @@ in
         search = {
           force = true;
 
-          default = "Degoog";
-          privateDefault = "Degoog";
+          default = "DuckDuckGo";
+          privateDefault = "DuckDuckGo";
 
           engines = 
           let
@@ -171,10 +173,10 @@ in
               "https://kagi.com/search?q={searchTerms}"
               "https://kagi.com/favicon-32x32.png";
 
-          Degoog = mkEngine 
-              "Degoog" "@d" 
-              "https://degoog.org/search?q={searchTerms}" 
-              "https://degoog.org/public/favicon/favicon.ico";
+          DuckDuckGo = mkEngine
+            "DuckDuckGo" "@d"
+            "https://noai.duckduckgo.com/?q={searchTerms}"
+            "https://noai.duckduckgo.com/favicon.ico";
           };
         };
       };
