@@ -37,6 +37,9 @@ in
 
           # devices
           xiaomi_home
+          ecoflow_cloud
+
+          ## hp ILO
           (pkgs.buildHomeAssistantComponent rec {
             owner = "mx5gr";
             domain = "hp_ilo";
@@ -51,6 +54,7 @@ in
             
             dependencies = [ pkgs.home-assistant.python3Packages.python-hpilo ];
           })
+
         ];
 
       customLovelaceModules = 
@@ -71,6 +75,7 @@ in
         # devices
         "alexa_devices"
         "webostv" # LG TVs
+        "shelly"
         
         # calendars
         "workday"
