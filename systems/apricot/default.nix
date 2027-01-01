@@ -56,6 +56,7 @@
       firefly.enable = true;
       home-assistant.enable = true;
       droposs.enable = true;
+      harmonia.enable = true;
 
       webdav.enable = true;
       radicale.enable = true;

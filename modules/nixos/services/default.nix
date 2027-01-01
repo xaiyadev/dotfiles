@@ -6,6 +6,7 @@
 
     ./firefly
     ./glance
+    ./deployments
     ./home-assistant.nix
     ./immich.nix
     ./healthlog.nix
