@@ -1,6 +1,10 @@
-{ pkgs, ... }: {
-  sylveon.packages = {
-    # TODO
-    inherit (pkgs) enpass;
+{ pkgs, inputs', ... }: {
+  sylveon.packages = { 
+    neovim = inputs'.xaivim.packages.default.override { profile = "blmedia"; };
+
+    inherit (pkgs) 
+      enpass
+      teams-for-linux
+      ; 
   };
 }

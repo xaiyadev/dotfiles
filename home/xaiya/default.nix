@@ -20,8 +20,6 @@ in
         
           obsidian.enable = true;
         
-          keepassxc.enable = true;
-        
           music-players = [ "tidal" ];
         };
       })

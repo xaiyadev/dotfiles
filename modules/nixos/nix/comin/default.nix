@@ -27,7 +27,7 @@ in
       remotes = [
         {
           name = "origin";
-          # might get moved to tangled TODO
+          # might get moved to tangled
           url = "https://github.com/xaiyadev/dotfiles.git";
           branches.main.name = "stable";
         }

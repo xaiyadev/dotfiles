@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -20,6 +21,9 @@ in
   config = mkIf cfg.enable {
     programs.librewolf = {
       enable = true;
+
+      # needed for keepass to work with librewolf
+      nativeMessagingHosts = [ pkgs.keepassxc ];
 
       settings = {
         "browser.fullscreen.autohide" = false;

@@ -57,9 +57,7 @@ in
 
         ];
 
-      customLovelaceModules = 
-        with pkgs.home-assistant-custom-lovelace-modules; 
-        [ ];
+      themes = with pkgs.home-assistant-themes; [ catppuccin ];
 
       extraComponents = [
         # own services
@@ -92,9 +90,13 @@ in
 
       config = {
         default_config = { };
-
+        
+        # let things made in the ui live alongside the nix config
         "automation ui" = "!include automations.yaml";
+        "scene ui" = "!include scenes.yaml";
+        "script ui" = "!include scripts.yaml";
 
+        # default configuration
         homeassistant = {
           name = "Home";
           time_zone = "Europe/Berlin";
@@ -106,6 +108,7 @@ in
 
         recorder.db_url = "postgresql://@/hass";
 
+        # auth configuration
         auth_oidc = {
           client_id = "home-assistant";
           discovery_url = "https://${kanidm.domain}/oauth2/openid/home-assistant/.well-known/openid-configuration";

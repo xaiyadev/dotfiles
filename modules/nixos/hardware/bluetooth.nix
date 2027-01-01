@@ -20,15 +20,9 @@ in
     };
 
   config = mkIf cfg.enable {
-
-    # putting ths here because this makes the controller work; maybe move? TODO
-    hardware.steam-hardware.enable = true;
-
     sylveon.packages = {
       inherit (pkgs) overskride;
     };
-
-    boot.kernelModules = [ "btusb" ];
 
     hardware.bluetooth = {
       enable = true;

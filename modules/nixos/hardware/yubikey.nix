@@ -1,16 +1,22 @@
 {
   pkgs,
   lib,
+  config,
   ...
 }:
 let
-  inherit (lib) mkEnableOption;
+  inherit (lib) 
+    mkEnableOption
+    mkIf
+    ;
+
+  cfg = config.sylveon.hardware.yubikey;
 in
 {
 
   options.sylveon.hardware.yubikey.enable = mkEnableOption "yubikey";
 
-  config = {
+  config = mkIf cfg.enable {
     hardware.gpgSmartcards.enable = true;
 
     services = {
@@ -20,12 +26,13 @@ in
 
     # Add yubico's official tools
     sylveon.packages = {
-      inherit (pkgs) yubikey-manager yubioath-flutter;
+      inherit (pkgs) 
+        yubikey-manager 
+        yubioath-flutter
+        ;
     };
 
     # let gpg share the yubikey with other apps
     environment.etc."gnupg/scdaemon.conf".text = "disable-ccid\n";
-
-    # security.pam.services.swaylock.text = "auth include login"; TODO
   };
 }

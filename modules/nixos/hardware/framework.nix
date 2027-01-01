@@ -33,6 +33,9 @@ in
   };
   
   config = mkIf cfg.enable {
+    # fingrerpint scanner
+    services.fprintd.enable = true;
+
     # setup fan control for framework devices
     hardware.fw-fanctrl = {
       enable = true;

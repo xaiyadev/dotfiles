@@ -21,7 +21,7 @@ in
   config.age = {
     rekey = {
       hostPubkey = builtins.readFile (configSysDir + "/key.pub");
-      masterIdentities = [ ./age-yubikey.pub ];
+      masterIdentities = [ ./keys/age-yubikey.pub ];
 
       # Secrets are located in the local repository
       storageMode = "local";
