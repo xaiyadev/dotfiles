@@ -152,6 +152,8 @@ in
     systemd.tmpfiles.rules = [
       "d ${cfg.dataDir} 0700 hass hass -"
       "f ${cfg.dataDir}/automations.yaml 0644 hass hass"
+      "f ${cfg.dataDir}/scenes.yaml 0644 hass hass"
+      "f ${cfg.dataDir}/scripts.yaml 0644 hass hass"
     ];
 
     systemd.services.home-assistant = {
